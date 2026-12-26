@@ -30,7 +30,7 @@ El valor en la API es una comparación, no mi factura: no lo llames gasto ni aho
 
 La guía y el kit son gratis. Medir no gasta IA y no genera cobros por uso: son dos programas que suman números en tu computadora. Necesitas tener ya Claude Code o Codex, que vienen con las suscripciones de Claude y de ChatGPT; consulta el precio en el sitio oficial. Pedirle a la IA que ejecute y explique gasta un poco del límite de tu plan.
 
-## Qué viene en el kit
+## Qué incluye el kit
 
 Este kit sirve para que descubras cuánta IA usas, qué quedó terminado y cuánto costaría eso en la API. Para ello, recibes:
 
