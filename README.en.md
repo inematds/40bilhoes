@@ -58,7 +58,7 @@ python3 testes.py                        # 11 tests
 python3 medir.py --idioma en  # last 30 days, compared with the 30 before
 python3 medir.py --dias 14 --idioma en   # another time window, answer in English
 python3 produzi.py ~/projetos --idioma en            # commits and new projects in one of your folders
-python3 produzi.py ~/projetos --autor eu@exemplo.com --autor outro@exemplo.com
+python3 produzi.py ~/projetos --idioma en --autor me@example.com --autor other@example.com
 ```
 
 The `--json` option returns the same numbers for another program to use.
