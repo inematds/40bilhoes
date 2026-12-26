@@ -681,31 +681,31 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p3h">¿Cuánto costaría esto pagando por uso?</h3>
-<p class="resposta">Según la tabla oficial de la API, nuestros 30 días valdrían <b>US$ 29.216</b>. Los 30 anteriores, US$ 15.617. No es lo que gastamos: INEMA usa la IA con una suscripción. Es cuánto costaría el mismo uso con taxímetro.</p>
+<p class="resposta">Según la tabla oficial de la API, nuestros 30 días valdrían <b>US$ 29.216</b>. Los 30 anteriores, US$ 15.617. No es lo que gastamos: INEMA usa la IA con una suscripción. Es lo que marcaría el taxímetro.</p>
 </div><figure><img alt="Terminal de tarjetas que suelta una tira de papel en blanco muy larga, con luz roja" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
-<div class="barras" role="img" aria-label="Valor equivalente en la API en los dos períodos de 30 días"><div class="ba"><span>27 oct a 25 nov</span><i><u style="width:53.5%"></u></i><b>US$ 15.617</b></div><div class="ba"><span>26 nov a 25 dic</span><i><u style="width:100.0%"></u></i><b>US$ 29.216</b></div></div>
+<div class="barras" role="img" aria-label="Valor equivalente en la API en los dos períodos de 30 días"><div class="ba"><span>27 oct al 25 nov</span><i><u style="width:53.5%"></u></i><b>US$ 15.617</b></div><div class="ba"><span>26 nov al 25 dic</span><i><u style="width:100.0%"></u></i><b>US$ 29.216</b></div></div>
 <div class="lab">
 <h4>Elige el modelo y el tipo de token y mira cómo cambia el precio</h4>
 <div class="ops" data-grupo role="group" aria-label="El modelo"><button type="button" data-ver="fable">Fable 5.2</button><button type="button" data-ver="opus">Opus 5.6</button><button type="button" data-ver="sonnet">Sonnet 5.6</button></div>
 <div class="ops" data-grupo role="group" aria-label="El tipo de token"><button type="button" data-ver="cache">Releer la conversación</button><button type="button" data-ver="entra">Leer algo nuevo</button><button type="button" data-ver="sai">Escribir</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="fable+cache"><h5>US$ 0,20 por millón de tokens</h5><p>Lo que ya se dijo en la conversación.</p></div>
-<div class="cx" data-caso="fable+entra"><h5>US$ 8 por millón de tokens</h5><p>La instrucción, un archivo, un resultado.</p></div>
-<div class="cx" data-caso="fable+sai"><h5>US$ 40 por millón de tokens</h5><p>La respuesta de la IA, el tipo más caro.</p></div>
-<div class="cx" data-caso="opus+cache"><h5>US$ 0,20 por millón de tokens</h5><p>Lo que ya se dijo en la conversación.</p></div>
-<div class="cx" data-caso="opus+entra"><h5>US$ 4 por millón de tokens</h5><p>La instrucción, un archivo, un resultado.</p></div>
-<div class="cx" data-caso="opus+sai"><h5>US$ 20 por millón de tokens</h5><p>La respuesta de la IA, el tipo más caro.</p></div>
-<div class="cx" data-caso="sonnet+cache"><h5>US$ 0,10 por millón de tokens</h5><p>Lo que ya se dijo en la conversación.</p></div>
-<div class="cx" data-caso="sonnet+entra"><h5>US$ 2 por millón de tokens</h5><p>La instrucción, un archivo, un resultado.</p></div>
-<div class="cx" data-caso="sonnet+sai"><h5>US$ 10 por millón de tokens</h5><p>La respuesta de la IA, el tipo más caro.</p></div>
+<div class="cx" data-caso="fable+cache"><h5>US$ 0,20 por millón de tokens</h5><p>Lo ya dicho en la conversación.</p></div>
+<div class="cx" data-caso="fable+entra"><h5>US$ 8 por millón de tokens</h5><p>El pedido, un archivo.</p></div>
+<div class="cx" data-caso="fable+sai"><h5>US$ 40 por millón de tokens</h5><p>Lo que escribe la IA, lo más caro.</p></div>
+<div class="cx" data-caso="opus+cache"><h5>US$ 0,20 por millón de tokens</h5><p>Lo ya dicho en la conversación.</p></div>
+<div class="cx" data-caso="opus+entra"><h5>US$ 4 por millón de tokens</h5><p>El pedido, un archivo.</p></div>
+<div class="cx" data-caso="opus+sai"><h5>US$ 20 por millón de tokens</h5><p>Lo que escribe la IA, lo más caro.</p></div>
+<div class="cx" data-caso="sonnet+cache"><h5>US$ 0,10 por millón de tokens</h5><p>Lo ya dicho en la conversación.</p></div>
+<div class="cx" data-caso="sonnet+entra"><h5>US$ 2 por millón de tokens</h5><p>El pedido, un archivo.</p></div>
+<div class="cx" data-caso="sonnet+sai"><h5>US$ 10 por millón de tokens</h5><p>Lo que escribe la IA, lo más caro.</p></div>
 </div>
 <p class="mut">En nuestro uso, sumando todos los modelos, releer fue el 94% y escribir, el 0,5%. Por eso el millón de tokens saldría, en promedio, US$ 0,72.</p>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">El valor de tu uso al lado de tu plan</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“¿Cuánto costaría mi uso en la API?”</p></div><div><h5>Aparece</h5><p><code>Si fuera por la API: US$ 22.119</code> (el de nuestra computadora).</p></div><div><h5>Si algo sale mal</h5><p>¿“Sin precio en la tabla”? Salió un modelo nuevo. Pide a la IA que ponga el precio de la página oficial en la tabla del kit.</p></div></li>
-<li><div><h5>Comparas</h5><p>Mira en el recibo cuánto pagas de suscripción en el mismo período.</p></div><div><h5>Aparece</h5><p>Si el valor en la API es mayor, igual o menor que el plan.</p></div><div><h5>Si algo sale mal</h5><p>¿Salió mucho menor? Tal vez un plan más barato te alcance. Revisa un mes más antes de cambiar.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“¿Cuánto costaría mi uso en la API?”</p></div><div><h5>Aparece</h5><p><code>Si fuera por la API: US$ 22.119</code> (el de nuestra computadora).</p></div><div><h5>Si algo sale mal</h5><p>¿“Sin precio en la tabla”? Salió un modelo nuevo. Pídele a la IA que agregue el precio oficial a la tabla.</p></div></li>
+<li><div><h5>Comparas</h5><p>Mira en el recibo cuánto pagas de suscripción en el mismo período.</p></div><div><h5>Aparece</h5><p>Si el valor en la API es mayor, igual o menor que el plan.</p></div><div><h5>Si algo sale mal</h5><p>¿Salió mucho menor? Tal vez un plan más barato te alcance. Espera otro mes antes de cambiar.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
 <p>Caio tiene un plan contratado. El kit mostró US$ 800, y Caio pensó que le va a llegar una cuenta. ¿Le llegará?</p>
