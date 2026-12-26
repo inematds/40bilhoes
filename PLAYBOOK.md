@@ -59,10 +59,10 @@ Pronto quando: totais de 1, 1 e 3 milhões somam 3 milhões, não 5.
 ## Etapa 4: o valor na API e a resposta
 
 ```
-Multiplique cada tipo de token pelo preço dele em precos.json e some em US$. Tire a data do fim do nome do modelo antes de procurar o preço. Se a resposta do Claude trouxe um conselheiro (iterations com type advisor_message: outro modelo que opina no meio), cobre a parte dele no preço do modelo dele. Modelo sem preço fica fora do valor e aparece na resposta com o nome. Ponha todas as frases em textos.json, em português, inglês e espanhol, com a opção --idioma, e escreva número e dólar no jeito de cada língua. Diga sempre que é valor equivalente em API, não a fatura.
+Multiplique cada tipo de token pelo preço dele em precos.json e some em US$. Tire a data do fim do nome do modelo antes de procurar o preço. Se a resposta do Claude trouxe um conselheiro (iterations com type advisor_message: outro modelo que opina no meio), cobre a parte dele no preço do modelo dele. No Codex, a entrada já inclui o que veio do cache: tire essa parte da entrada antes de cobrar. Quando o pedido passar do tamanho em que o preço muda, use o preço de pedido longo. Modelo sem preço fica fora do valor e aparece na resposta com o nome. Ponha todas as frases em textos.json, em português, inglês e espanhol, com a opção --idioma, e escreva número e dólar no jeito de cada língua. Diga sempre que é valor equivalente em API, não a fatura.
 ```
 
-Pronto quando: 1 milhão de tokens de saída de um modelo de US$ 20 dá US$ 20, nos três idiomas.
+Pronto quando: 1 milhão de tokens de saída de um modelo de US$ 20 dá US$ 20, nos três idiomas. No Codex, 3 milhões de entrada com 1 milhão vindo do cache cobram 2 milhões no preço cheio e 1 milhão no de cache.
 
 ## Etapa 5: comparar sem enganar
 

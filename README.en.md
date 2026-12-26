@@ -55,9 +55,9 @@ You need Python 3.8 or newer, with no dependencies, and git for the output count
 git clone https://github.com/inematds/40bilhoes
 cd 40bilhoes
 python3 testes.py                        # 11 tests
-python3 medir.py                         # last 30 days, compared with the 30 before
+python3 medir.py --idioma en  # last 30 days, compared with the 30 before
 python3 medir.py --dias 14 --idioma en   # another time window, answer in English
-python3 produzi.py ~/projetos            # commits and new projects in one of your folders
+python3 produzi.py ~/projetos --idioma en            # commits and new projects in one of your folders
 python3 produzi.py ~/projetos --autor eu@exemplo.com --autor outro@exemplo.com
 ```
 
@@ -76,7 +76,7 @@ The text of your conversations is in these same files. The program reads each li
 
 - **Deleted logs.** Claude Code deletes conversations older than 30 days (`cleanupPeriodDays`, in `~/.claude/settings.json`). If the previous time window is not complete, `medir.py` does not show the change and suggests a shorter window. To keep 90 days: `"cleanupPeriodDays": 90`. It applies from then on.
 - **Sessions with no log.** An automated routine that does not save its conversation does not show up. In our case, `medir.py` shows 31.7 billion, while telemetry (the meter built into Claude Code) shows 40.7.
-- **Price.** Codex is priced at the Standard rate for short requests: it is a minimum. For Claude, there is no fast mode, no batch discount and no regional surcharge. A model that is not in `precos.json` is left out of the value and is listed in the answer.
+- **Price.** Codex is priced at the Standard rate for short requests: it is a minimum. For Claude, the calculation leaves out fast mode, the batch discount and the regional surcharge. A model that is not in `precos.json` is left out of the value and is listed in the answer.
 - **Commits.** A commit is a change saved with git. `produzi.py` counts those made with the email set up in git; for others, use `--autor`. The INEMA case also excludes commits that only hand work over from one session to another.
 
 ## The process, from start to finish
@@ -84,8 +84,8 @@ The text of your conversations is in these same files. The program reads each li
 🧠 person · ⚙️ script · 🤖 AI
 
 1. ⚙️ `python3 testes.py`: checks the kit.
-2. ⚙️ `python3 medir.py`: tokens, value on the API and change.
-3. ⚙️ `python3 produzi.py <pasta>`: what was saved in the same period (replace `<pasta>` with your folder).
+2. ⚙️ `python3 medir.py --idioma en`: tokens, value on the API and change.
+3. ⚙️ `python3 produzi.py <folder> --idioma en`: what was saved in the same period (replace `<folder>` with your folder).
 4. 🧠 Add whatever does not become a commit, and the price of your subscription.
 5. 🤖 Put it all in one table and say whether the plan has room to spare, is the right size, or is too big.
 6. 🧠 New model or new price: check the official page, then change `precos.json` and the `conferido_em` (checked on) date.

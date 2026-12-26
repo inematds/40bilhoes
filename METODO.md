@@ -14,7 +14,7 @@ Medido em 26/12/2026. Só dias fechados. Dados agregados em `dados/caso.json`; p
 - **Valor em API** é quanto custaria pagar por uso, no preço de tabela. Não é a fatura: o uso é por assinatura.
 - **Claude:** telemetria local do Claude Code (o medidor que vem dentro do programa e anota cada chamada), desde 13/10/2026. O custo por chamada bate com a tabela oficial. Conselheiro é um segundo modelo que opina no meio da resposta: ele entra no valor, mas os tokens dele não entram na contagem.
 - **Codex:** registros das sessões, no preço Standard de contexto curto. É um piso: contexto longo custa mais e modelos sem preço ficam de fora.
-- **Conferência:** onde há registro de conversa, telemetria e `medir.py` batem (24,6 e 24,3 bi; em metade das sessões ou mais, a diferença é quase nula: razão mediana 1,0). Outros 8,6 bi são de 3.179 sessões automáticas que não deixam registro; por isso o `medir.py` mostra menos (31,7 bi).
+- **Conferência:** onde há registro de conversa, telemetria e `medir.py` batem (24,6 e 24,3 bi; na sessão do meio da lista, as duas medições dão o mesmo número). Outros 8,6 bi são de 3.179 sessões automáticas que não deixam registro; por isso o `medir.py` mostra menos (31,7 bi).
 - **O crescimento é de uso, não de medição:** a telemetria mede do mesmo jeito desde 13/10. As sessões sem registro de conversa quase não existiam até novembro (0,1 bi na janela anterior) e cresceram semana a semana em dezembro, com as rotinas automáticas. Só pelos registros locais, o `medir.py` mostra 31,7 contra 25,0 bi (+26%); com tudo, 40,7 contra 25,6 bi (+59%).
 - **Commits:** todos os projetos, sem repetição e sem os de passagem de sessão. Incluem os feitos por rotinas automáticas.
 - **Projetos:** repositórios públicos criados, sem forks.

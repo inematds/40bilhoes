@@ -62,11 +62,11 @@ Done when: totals of 1, 1 and 3 million add up to 3 million, not 5.
 ## Step 4: the API value and the answer
 
 ```
-Multiply each type of token by its price in precos.json and add it all up in US$. Remove the date from the end of the model name before looking up the price. If the Claude response included an advisor (iterations with type advisor_message: another model that gives its opinion along the way), charge its share at the price of its own model. A model with no price is left out of the value and is listed by name in the answer. Put all the sentences in textos.json, in Portuguese, English and Spanish, with the --idioma option, and write numbers and dollar amounts the way each language does. Always say that this is the equivalent value at API prices, not your bill.
+Multiply each type of token by its price in precos.json and add it all up in US$. Remove the date from the end of the model name before looking up the price. If the Claude response included an advisor (iterations with type advisor_message: another model that gives its opinion along the way), charge its share at the price of its own model. In Codex, input already includes what came from the cache: subtract that part from the input before charging. When a request exceeds the size at which the price changes, use the long-request price. A model with no price is left out of the value and is listed by name in the answer. Put all the sentences in textos.json, in Portuguese, English and Spanish, with the --idioma option, and write numbers and dollar amounts the way each language does. Always say that this is the equivalent value at API prices, not your bill.
 Answer in English and use --idioma en with both programs.
 ```
 
-Done when: 1 million output tokens of a US$ 20 model gives US$ 20, in all three languages.
+Done when: 1 million output tokens of a US$ 20 model gives US$ 20, in all three languages. In Codex, 3 million input tokens with 1 million coming from the cache are billed as 2 million at full price and 1 million at the cache price.
 
 ## Step 5: comparing without misleading
 

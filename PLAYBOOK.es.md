@@ -44,7 +44,7 @@ Listo cuando: abres la página oficial y encuentras los mismos números.
 ## Etapa 2: sumar Claude Code
 
 ```
-Crea medir.py, en Python sin dependencias. Lee ~/.claude*/projects/**/*.jsonl. Cada respuesta aparece en varias líneas con el mismo id: vale la última. Suma entrada, escritura de caché, lectura de caché y salida, con la fecha en la zona horaria del ordenador. Dos cuentas pueden compartir la misma carpeta mediante un enlace: cuéntala una sola vez. No muestres ningún texto de las conversaciones.
+Crea medir.py, en Python sin dependencias. Lee ~/.claude*/projects/**/*.jsonl. Cada respuesta aparece en varias líneas con el mismo id: vale la última. Suma entrada, escritura de caché, lectura de caché y salida, con la fecha en la zona horaria de la computadora. Dos cuentas pueden compartir la misma carpeta mediante un enlace: cuéntala una sola vez. No muestres ningún texto de las conversaciones.
 Respóndeme en español y usa --idioma es en los dos programas, medir.py y produzi.py.
 ```
 
@@ -62,11 +62,11 @@ Listo cuando: los totales de 1, 1 y 3 millones suman 3 millones, no 5.
 ## Etapa 4: el valor en la API y la respuesta
 
 ```
-Multiplica cada tipo de token por su precio en precos.json y suma en US$. Quita la fecha del final del nombre del modelo antes de buscar el precio. Si la respuesta de Claude incluyó un consejero (iterations con type advisor_message: otro modelo que opina a mitad de camino), cobra su parte al precio de su propio modelo. Un modelo sin precio queda fuera del valor y aparece en la respuesta con su nombre. Pon todas las frases en textos.json, en portugués, inglés y español, con la opción --idioma, y escribe los números y los dólares a la manera de cada idioma. Di siempre que es el valor equivalente en la API, no la factura.
+Multiplica cada tipo de token por su precio en precos.json y suma en US$. Quita la fecha del final del nombre del modelo antes de buscar el precio. Si la respuesta de Claude incluyó un consejero (iterations con type advisor_message: otro modelo que opina a mitad de camino), cobra su parte al precio de su propio modelo. En Codex, la entrada ya incluye lo que vino de la caché: resta esa parte de la entrada antes de cobrar. Cuando la solicitud supere el tamaño en que cambia el precio, usa el precio de solicitud larga. Un modelo sin precio queda fuera del valor y aparece en la respuesta con su nombre. Pon todas las frases en textos.json, en portugués, inglés y español, con la opción --idioma, y escribe los números y los dólares a la manera de cada idioma. Di siempre que es el valor equivalente en la API, no la factura.
 Respóndeme en español y usa --idioma es en los dos programas, medir.py y produzi.py.
 ```
 
-Listo cuando: 1 millón de tokens de salida de un modelo de US$ 20 da US$ 20, en los tres idiomas.
+Listo cuando: 1 millón de tokens de salida de un modelo de US$ 20 da US$ 20, en los tres idiomas. En Codex, 3 millones de entrada con 1 millón proveniente de la caché cobran 2 millones al precio completo y 1 millón al precio de caché.
 
 ## Etapa 5: comparar sin engañar
 
@@ -97,7 +97,7 @@ Listo cuando: `python3 testes.py` termina en `OK`.
 
 ## Añadir otra IA
 
-Tiene que guardar en el ordenador la fecha, el modelo y los tokens de cada respuesta. Escribe una función que lea un archivo y devuelva, para cada respuesta, una línea `(dia, serviço, modelo, tokens, valor)`, es decir, día, servicio, modelo, tokens y valor. Después conecta la carpeta en `arquivos()` y pon el precio en `precos.json`.
+Tiene que guardar en la computadora la fecha, el modelo y los tokens de cada respuesta. Escribe una función que lea un archivo y devuelva, para cada respuesta, una línea `(dia, serviço, modelo, tokens, valor)`, es decir, día, servicio, modelo, tokens y valor. Después conecta la carpeta en `arquivos()` y pon el precio en `precos.json`.
 
 ## Ejecutarlo cada mes
 

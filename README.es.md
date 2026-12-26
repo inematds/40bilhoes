@@ -55,9 +55,9 @@ Necesita Python 3.8 o más reciente, sin dependencias, y git para el contador de
 git clone https://github.com/inematds/40bilhoes
 cd 40bilhoes
 python3 testes.py                        # 11 pruebas
-python3 medir.py                         # últimos 30 días, comparados con los 30 anteriores
+python3 medir.py --idioma es  # últimos 30 días, comparados con los 30 anteriores
 python3 medir.py --dias 14 --idioma es   # otro período, respuesta en español
-python3 produzi.py ~/projetos            # commits y proyectos nuevos de una carpeta tuya
+python3 produzi.py ~/projetos --idioma es            # commits y proyectos nuevos de una carpeta tuya
 python3 produzi.py ~/projetos --autor eu@exemplo.com --autor outro@exemplo.com
 ```
 
@@ -76,7 +76,7 @@ Los textos de las conversaciones están en esos mismos archivos. El programa lee
 
 - **Registro borrado.** Claude Code borra las conversaciones de más de 30 días (`cleanupPeriodDays`, en `~/.claude/settings.json`). Si el período anterior no está completo, `medir.py` no muestra el cambio y sugiere un período más corto. Para conservar 90 días: `"cleanupPeriodDays": 90`. Vale de ahí en adelante.
 - **Sesión sin registro.** Una rutina automática que no guarda la conversación no aparece. En nuestro caso, `medir.py` muestra 31,7 mil millones, y la telemetría (el medidor que viene dentro de Claude Code), 40,7.
-- **Precio.** Codex al precio Standard de solicitud corta: es un mínimo. En Claude, sin modo rápido, sin descuento por lotes y sin el recargo por región. Un modelo que no esté en `precos.json` queda fuera del valor y aparece en la respuesta.
+- **Precio.** Codex al precio Standard de solicitud corta: es un mínimo. En Claude, la cuenta deja fuera el modo rápido, el descuento por lotes y el recargo por región. Un modelo que no esté en `precos.json` queda fuera del valor y aparece en la respuesta.
 - **Commits.** `produzi.py` cuenta los del correo configurado en git; para otros, `--autor`. El caso de INEMA también excluye los commits que solo pasan el trabajo de una sesión a otra.
 
 ## El proceso, de principio a fin
@@ -84,8 +84,8 @@ Los textos de las conversaciones están en esos mismos archivos. El programa lee
 🧠 persona · ⚙️ script · 🤖 IA
 
 1. ⚙️ `python3 testes.py`: verifica el kit.
-2. ⚙️ `python3 medir.py`: tokens, valor en la API y cambio.
-3. ⚙️ `python3 produzi.py <pasta>`: lo que se guardó en el mismo período.
+2. ⚙️ `python3 medir.py --idioma es`: tokens, valor en la API y cambio.
+3. ⚙️ `python3 produzi.py <carpeta> --idioma es`: lo que se guardó en el mismo período.
 4. 🧠 Completar con lo que no se convierte en commit y con el precio de la suscripción.
 5. 🤖 Reunir todo en una tabla y decir si el plan está holgado, justo o demasiado grande.
 6. 🧠 Modelo nuevo o precio nuevo: comprobar en la página oficial, cambiar `precos.json` y la fecha `conferido_em`.

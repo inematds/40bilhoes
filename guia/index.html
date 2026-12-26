@@ -496,6 +496,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 .ba u{display:block;height:100%;background:#FACC15;border-radius:4px}
 .ba b{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.ba{grid-template-columns:5.2em 1fr auto;gap:8px;font-size:.86rem}}
+.lab .mut{margin-top:16px}
 .nota-caso{border-left:3px solid var(--amb);padding:4px 0 4px 16px;margin:20px 0;color:var(--mut)}
 @media(max-width:640px){.tabela-wrap:has(.empilha){background:none}.tabela-wrap:has(.empilha)::before{display:none}}
 .parte .tabela-wrap,.lado .tabela-wrap{margin:18px 0}.lado h3{margin-top:38px}
@@ -630,7 +631,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <details><summary>Como não perder o registro antigo?</summary><p>O Claude Code apaga as conversas com mais de 30 dias, se você não mudar nada. Peça à sua IA: “aumente o prazo em que o Claude Code guarda as conversas para 90 dias”. Vale dali para a frente; o que já foi apagado não volta.</p></details>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> a luz de uma semana de férias contra a de um mês cheio não diz se você gasta mais.</p>
-<p class="guarde"><span>Guarde isto</span> Crescimento só existe entre dois períodos do mesmo tamanho.</p>
+<p class="guarde"><span>Guarde isto</span> Para saber se cresceu, compare dois períodos do mesmo tamanho.</p>
 </article>
 
 <article class="parte" id="parte-2" aria-labelledby="p2h">
@@ -699,7 +700,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="ops"><button type="button" data-q="ok|Certo. É quanto custaria pela API. A cobrança dele é a do plano.">Não, é só uma comparação</button><button type="button" data-q="O kit não cobra nem avisa ninguém. Ele só soma no computador.">Sim, no fim do mês</button><button type="button" data-q="O plano tem limite de uso, mas o número do kit não é cobrança.">Só se passar de US$ 1.000</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
-<details><summary>Por que o valor subiu mais que os tokens?</summary><p>Os tokens cresceram 59% e o valor, 87%. O preço depende do modelo e do tipo de token, não só da quantidade. Usar um modelo mais caro ou pedir textos mais longos aumenta a conta sem aumentar tanto o total.</p></details>
+<details><summary>Por que o valor subiu mais que os tokens?</summary><p>Os tokens cresceram 59% e o valor, 87%. O preço depende do modelo e do tipo de token, não só da quantidade. Usar um modelo mais caro ou pedir textos mais longos aumenta o valor na API sem aumentar tanto os tokens.</p></details>
 <details><summary>O que pode deixar esse valor errado?</summary><p>O do Codex é um piso: usamos o preço de pedido curto, e pedido longo custa mais. Modelo sem preço na tabela fica de fora. E preço muda: a nossa tabela tem a data em que foi conferida.</p></details>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> no rodízio, dá para somar quanto cada fatia custaria à parte. Você continua pagando o rodízio.</p>
@@ -774,7 +775,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><strong>O Claude Code ou o Codex já em uso</strong><span>É o registro deles que o kit lê. O site e o aplicativo de conversa não deixam esse registro.</span></div></li>
 <li><div><strong>Python 3.8 ou mais novo</strong><span>É a linguagem do kit. Se faltar, a sua IA instala com o seu sim. Testado em Linux, em 26/12/2026.</span></div></li>
 <li><div><strong>Git, só para contar projetos</strong><span>É o programa que grava cada versão. Sem ele, o medidor de uso funciona igual.</span></div></li>
-<li><div><strong>60 dias de registro para comparar o mês</strong><span>O Claude Code guarda 30, se você não mudar. Com menos, o kit compara um período menor.</span></div></li></ul></div>
+<li><div><strong>60 dias de registro para comparar o mês</strong><span>O Claude Code guarda 30, se você não mudar. Com menos, o kit avisa e sugere um período menor.</span></div></li></ul></div>
 <div class="bloco"><h3>O kit não promete</h3><ul class="lista">
 <li><div><strong>Contar tudo</strong><span>Rotina automática que não deixa registro fica de fora, e outros computadores também.</span></div></li>
 <li><div><strong>Bater com a sua fatura</strong><span>É uma comparação com a tabela da API, sem impostos nem descontos.</span></div></li>
