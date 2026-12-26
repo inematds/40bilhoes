@@ -15,6 +15,7 @@ Medido em 26/12/2026. Só dias fechados. Dados agregados em `dados/caso.json`; p
 - **Claude:** telemetria local do Claude Code, desde 13/10/2026. O custo por chamada bate com a tabela oficial. Chamadas com conselheiro entram no valor, mas os tokens do conselheiro não entram na contagem.
 - **Codex:** registros das sessões, no preço Standard de contexto curto. É um piso: contexto longo custa mais e modelos sem preço ficam de fora.
 - **Conferência:** onde há registro de conversa, telemetria e `medir.py` batem (24,6 e 24,3 bi; razão mediana por sessão 1,0). Outros 8,6 bi são de 3.179 sessões automáticas que não deixam registro; por isso o `medir.py` mostra menos (31,7 bi).
+- **O crescimento é de uso, não de medição:** a telemetria mede do mesmo jeito desde 13/10. As sessões sem registro de conversa quase não existiam até novembro (0,1 bi na janela anterior) e cresceram semana a semana em dezembro, com as rotinas automáticas. Só pelos registros locais, o `medir.py` mostra 31,7 contra 25,0 bi (+26%); com tudo, 40,7 contra 25,6 bi (+59%).
 - **Commits:** todos os projetos, sem repetição e sem os de passagem de sessão. Incluem os feitos por rotinas automáticas.
 - **Projetos:** repositórios públicos criados, sem forks.
 - **Vídeos:** 16.727 públicos no YouTube em 2026, de março a 25/12. Até setembro, na maioria cortes automáticos de lives. Não há crescimento mensal de vídeos a afirmar.
