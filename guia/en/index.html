@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40 Billion — what is your AI use worth?</title>
+<meta name="description" content="INEMA used 40 billion tokens in 30 days. Through the API, that would be US$29,000. See what came out of it and measure your own Claude Code and Codex use. Free.">
+<meta property="og:title" content="40 billion tokens in 30 days. How much do you use?">
+<meta property="og:description" content="See our open case study and measure your AI use on your own computer. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/40bilhoes/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/40bilhoes/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/40bilhoes/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/40bilhoes/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+
+/* só as peças deste guia */
+.marcao .nm{font-size:clamp(2rem,4.6vw,3.2rem)}
+.questao .q-img{max-width:620px;margin:18px 0}
+#importantes h2{margin-bottom:28px}
+.barras{display:grid;gap:8px;margin:16px 0}
+.ba{display:grid;grid-template-columns:9em 1fr auto;gap:12px;align-items:center;font-size:.92rem}
+.ba i{display:block;height:16px;border-radius:4px;background:var(--line);overflow:hidden}
+.ba u{display:block;height:100%;background:#FACC15;border-radius:4px}
+.ba b{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.ba{grid-template-columns:5.2em 1fr auto;gap:8px;font-size:.86rem}}
+.nota-caso{border-left:3px solid var(--amb);padding:4px 0 4px 16px;margin:20px 0;color:var(--mut)}
+@media(max-width:640px){.tabela-wrap:has(.empilha){background:none}.tabela-wrap:has(.empilha)::before{display:none}}
+.parte .tabela-wrap,.lado .tabela-wrap{margin:18px 0}.lado h3{margin-top:38px}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">📈 40 Billion</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#quem">Where to start</a><a href="#passos">How to do it</a><a href="#jeitos">3 questions</a><a href="#custos">What it costs</a><a href="#comecar">Get the kit</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">40 Billion</span> <span class="esp">AI tokens in 30 days</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">You pay for AI monthly.</span> <span class="l">How much do you really use?</span> <span class="l">Measure your usage now.</span></span>
+</h1>
+<p class="lead">INEMA used 40.7 billion tokens, the pieces of words that AI reads and writes, in 30 days. On the API, which charges by usage, that would be US$29,000. The guide walks through our case, and the kit measures yours: how much you used, what got done, and how much it would cost.</p>
+</div>
+<figure class="f2"><img alt="40 Billion banner: a tall tower of glowing glass cubes, with a golden cube on top" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and start</a>
+<a class="btn ghost" href="#jeitos">See our case</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. Your AI runs everything; you don't need to code.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measures Claude Code and Codex on your computer. The program sends nothing.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Official prices checked on December 26, 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Open laptop with hundreds of glowing little glass cubes coming out of the screen and gathering on the table" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">What this kit is for</p>
+<p class="frase"><strong>You want to know if the AI you pay for every month is worth it.</strong> This free kit answers three questions, using your own numbers:</p>
+<ul class="tres-j">
+<li>how much you used, and whether it is really growing;</li>
+<li>what got finished in the same period;</li>
+<li>how much that use would cost if you paid as you go, through the API.</li>
+</ul>
+<p class="mut">It is for people who use Claude Code or Codex, the programs that put Claude and ChatGPT to work inside your computer.</p>
+<h2 style="margin-top:44px">What are tokens and APIs</h2>
+<p class="sub">A <b>token</b> is a piece of a word: the AI counts everything it reads and writes in tokens. An <b>API</b> is a way to use AI where you pay per token, like an electric bill. With a subscription, you pay one price per month and use it up to your plan’s limit.</p>
+<p class="analogia"><b>Like in everyday life:</b> the API is a taxi meter. The subscription is a monthly bus pass. This kit tells you what the meter would have read for the trips you took with your pass.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Where to start</p>
+<h2>Pick the sentence that sounds like you</h2>
+<p class="sub">There are 3 questions, and you can start with any of them.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Man in a blue shirt, at home, next to a laptop" height="507" loading="lazy" src="../assets/quem-1.jpg" width="760"><span class="mp-n">1 · How much I used</span><b>“Am I really using AI?”</b><span class="mp-d">You subscribe, use it every day, and have never seen the number.</span></a>
+<a class="mp" href="#parte-2"><img alt="Woman with glasses and a black blouse, at the office" height="507" loading="lazy" src="../assets/quem-2.jpg" width="760"><span class="mp-n">2 · What came out</span><b>“I used it a lot. So what got done?”</b><span class="mp-d">You spend hours with AI and want to see the results.</span></a>
+<a class="mp" href="#parte-3"><img alt="Man with a beard and a white shirt, at the office" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · What it would cost</span><b>“Is the subscription worth what I pay?”</b><span class="mp-d">You are deciding whether to subscribe, upgrade your plan, or pay as you go.</span></a>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Six cards: usage, growth, what got done, API value, limits, and your number" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How to do it</p>
+<h2>From “I think I use it a lot” to your number, in 3 steps</h2>
+<p class="sub">The program does the math. You decide if it was worth it.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Measure your usage</h3></header>
+<div class="quem"><span class="tag">You</span><p>Paste the prompt into your AI.</p></div><div class="quem"><span class="tag prog">The program</span><p>Adds up the tokens from the last 30 days and compares them with the 30 before that.</p></div>
+<p class="porque"><span>Why</span> One good week can fool you. Two equal periods show whether you've grown.</p>
+<a class="ir" href="#parte-1">Do it now: measure usage</a></article>
+<article class="passo">
+<header><span class="n">2</span><h3>Count what got finished</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>Counts your projects and saved changes.</p></div><div class="quem"><span class="tag">You</span><p>Add what doesn't become a file: a customer helped, a text published.</p></div>
+<p class="porque"><span>Why</span> Tokens are the machine's effort. The result is in what someone actually used.</p>
+<a class="ir" href="#parte-2">Do it now: count what got done</a></article>
+<article class="passo">
+<header><span class="n">3</span><h3>Compare with the API</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>Multiplies each token by the official price.</p></div><div class="quem"><span class="tag">You</span><p>Put it next to what you pay for your subscription.</p></div>
+<p class="porque"><span>Why</span> It's a good clue to whether your plan has room to spare, fits just right, or is too big.</p>
+<a class="ir" href="#parte-3">Do it now: see the value</a></article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 3 questions</p>
+<h2>Our case, and how to do yours</h2>
+<p class="sub">Each part shows INEMA's number and teaches you how to get yours.</p>
+<nav class="trilha" aria-label="The 3 questions"><a href="#parte-1">1. How much I used</a><a href="#parte-2">2. What came out</a><a href="#parte-3">3. What it would cost</a></nav>
+
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">How much is heavy use?</h3>
+<p class="resposta">From November 26 to December 25, INEMA used <b>40.7 billion tokens</b> in Claude and Codex. In the 30 days before that, it was 25.6 billion: 59% growth. Almost all of it, 94%, is the AI rereading its own conversation with every answer.</p>
+</div><figure><img alt="Glass jar full of glowing green marbles, with one golden marble on top" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Change how you look at it and see if it still looks like growth</h4>
+<div class="ops" data-grupo role="group" aria-label="How you look at it"><button type="button" data-ver="sem">Week by week</button><button type="button" data-ver="trinta">30 days vs. 30 days</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="sem"><h5>Up, down, and up again</h5><div class="barras" role="img" aria-label="Tokens per week, in billions, from October 17 to December 25"><div class="ba"><span>Oct 17</span><i><u style="width:70.9%"></u></i><b>10.9</b></div><div class="ba"><span>Oct 24</span><i><u style="width:24.7%"></u></i><b>3.8</b></div><div class="ba"><span>Oct 31</span><i><u style="width:19.9%"></u></i><b>3.1</b></div><div class="ba"><span>Nov 7</span><i><u style="width:51.2%"></u></i><b>7.9</b></div><div class="ba"><span>Nov 14</span><i><u style="width:60.8%"></u></i><b>9.4</b></div><div class="ba"><span>Nov 21</span><i><u style="width:38.2%"></u></i><b>5.9</b></div><div class="ba"><span>Nov 28</span><i><u style="width:36.2%"></u></i><b>5.6</b></div><div class="ba"><span>Dec 5</span><i><u style="width:56.9%"></u></i><b>8.8</b></div><div class="ba"><span>Dec 12</span><i><u style="width:54.0%"></u></i><b>8.3</b></div><div class="ba"><span>Dec 19</span><i><u style="width:100.0%"></u></i><b>15.4</b></div></div><p>Billions of tokens per week, by the day the week starts. The week of October 17 beats almost every week after it.</p></div>
+<div class="cx" data-caso="trinta"><h5>Now it shows: 59% more</h5><div class="barras" role="img" aria-label="Tokens in the two 30-day periods, in billions"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:62.8%"></u></i><b>25.6</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>40.7</b></div></div><p>Billions of tokens in each 30-day period. A long period mixes busy weeks with quiet ones.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Your 30 days of use in a single number</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Measure my usage with the 40bilhoes kit.”</p></div><div><h5>You see</h5><p><code>Tokens: 31.7 billion</code></p></div><div><h5>If it goes wrong</h5><p>“No usage found”? If you only chat on the ChatGPT or Claude website, your computer doesn't have this record.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Did it grow compared with the 30 days before?”</p></div><div><h5>You see</h5><p><code>Change in tokens: +26%</code></p></div><div><h5>If it goes wrong</h5><p>“No comparison”? That's common the first time: Claude Code only keeps 30 days. Ask for the shorter period the program suggests.</p></div></li>
+</ol>
+<p class="nota-caso"><b>Why 31.7 here and 40.7 up above?</b> We ran the kit on our computer. It adds up the conversations that leave a record. The 40.7 includes automated routines, which don't leave one and grew in December. That's why the growth differs too: 26% with the kit, 59% with everything.</p>
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>Ana measured the best week of the month and said AI use had tripled. What's missing?</p>
+<div class="ops"><button type="button" data-q="The dollar amount changes along with the tokens. The doubt remains.">Convert it to dollars</button><button type="button" data-q="ok|Correct. A good week against a weak one always looks like growth.">Compare two long, equal periods</button><button type="button" data-q="Adding more tools doesn't fix a lopsided comparison.">Add in other tools</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>Why does the AI reread so much?</summary><p>With every answer, it gets the whole conversation again. The repeated part is saved in the cache, a fast memory, and costs much less. That's why a long conversation piles up tokens quickly, even with short prompts.</p></details>
+<details><summary>Where did each part of the 40.7 billion come from?</summary><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Program</th><th>Oct 27 to Nov 25</th><th>Nov 26 to Dec 25</th></tr></thead><tbody>
+<tr><th>Claude</th><td data-c="Oct 27 to Nov 25">21.2 billion</td><td data-c="Nov 26 to Dec 25">33.2 billion</td></tr>
+<tr><th>Codex</th><td data-c="Oct 27 to Nov 25">4.4 billion</td><td data-c="Nov 26 to Dec 25">7.6 billion</td></tr>
+<tr><th>Total</th><td data-c="Oct 27 to Nov 25">25.6 billion</td><td data-c="Nov 26 to Dec 25">40.7 billion</td></tr>
+</tbody></table></div><p>The numbers are rounded, so the parts may add up to a bit more than the total.</p></details>
+<details><summary>How can you keep from losing old records?</summary><p>Claude Code deletes conversations older than 30 days unless you change the setting. Ask your AI: “increase how long Claude Code keeps conversations to 90 days.” It applies from then on. What's already been deleted doesn't come back.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> comparing the power used in a vacation week with a full month's won't tell you if you're using more.</p>
+<p class="guarde"><span>Remember this</span> Growth only exists between two periods of the same length.</p>
+</article>
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">So what came out of all those tokens?</h3>
+<p class="resposta">In the same 30 days, INEMA opened <b>225 new public projects</b> and saved 6,045 changes to projects. The period before had 142 and 3,011. Videos are left out of the growth: for them, only the yearly total is reliable.</p>
+</div><figure><img alt="Factory conveyor belt with a long line of closed boxes, lit in blue" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Switch what you count and see what grew</h4>
+<div class="ops" data-grupo role="group" aria-label="What to count"><button type="button" data-ver="pro">New projects</button><button type="button" data-ver="com">Saved changes</button><button type="button" data-ver="vid">Videos</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="pro"><h5>58% more</h5><div class="barras" role="img" aria-label="New public projects in the two 30-day windows"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:63.1%"></u></i><b>142</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>225</b></div></div><p>Open guides, tools, and courses, published on GitHub, the site where the code is stored. Almost the same pace as the tokens.</p></div>
+<div class="cx" data-caso="com"><h5>Twice as many</h5><div class="barras" role="img" aria-label="Saved changes in the two 30-day windows"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:49.8%"></u></i><b>3,011</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>6,045</b></div></div><p>Each saved change is called a commit. Some of them are made by automated routines.</p></div>
+<div class="cx" data-caso="vid"><h5>16,727 this year, with no growth to show</h5><p>These are the public videos on YouTube from March to December 25, 2026. Until September, most were automatic clips from livestreams. We changed systems along the way, so comparing the months would be misleading.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">The list of what got finished in your month</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Count what came out of my projects folder in the same 30 days.”</p></div><div><h5>You see</h5><p><code>New projects: 3 (before: 1)</code>, with your own numbers. The kit counts your folder; our 225 are only the public ones.</p></div><div><h5>If it goes wrong</h5><p>“No git projects found”? Git is the program that saves each version. If you don't have it, go straight to the next item.</p></div></li>
+<li><div><h5>You write</h5><p>Five things the AI helped you finish and who used each one.</p></div><div><h5>You see</h5><p>The part no program can count: a client served, a class taught, a text published.</p></div><div><h5>If it goes wrong</h5><p>Didn't get to five? That's a warning sign: lots of use and little finished.</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>Beto doubled the tokens and finished just one thing: the ordering system that Beto's store uses every day. Was it a bad month?</p>
+<div class="ops"><button type="button" data-q="The count doesn't know how big or useful each project is.">Yes, it's just one project</button><button type="button" data-q="Tokens measure the machine's effort, not the result.">No, because tokens doubled</button><button type="button" data-q="ok|Right. What counts is someone using what got finished.">No, the store uses it daily</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>How did the 12 months go?</summary><div class="barras" role="img" aria-label="Saved changes per month in 2026"><div class="ba"><span>Jan</span><i><u style="width:8.3%"></u></i><b>443</b></div><div class="ba"><span>Feb</span><i><u style="width:9.5%"></u></i><b>510</b></div><div class="ba"><span>Mar</span><i><u style="width:8.9%"></u></i><b>476</b></div><div class="ba"><span>Apr</span><i><u style="width:9.5%"></u></i><b>509</b></div><div class="ba"><span>May</span><i><u style="width:11.6%"></u></i><b>619</b></div><div class="ba"><span>Jun</span><i><u style="width:13.1%"></u></i><b>703</b></div><div class="ba"><span>Jul</span><i><u style="width:27.6%"></u></i><b>1,478</b></div><div class="ba"><span>Aug</span><i><u style="width:22.7%"></u></i><b>1,212</b></div><div class="ba"><span>Sep</span><i><u style="width:34.8%"></u></i><b>1,861</b></div><div class="ba"><span>Oct</span><i><u style="width:65.7%"></u></i><b>3,516</b></div><div class="ba"><span>Nov</span><i><u style="width:65.3%"></u></i><b>3,494</b></div><div class="ba"><span>Dec</span><i><u style="width:100.0%"></u></i><b>5,350</b></div></div><p>Saved changes per month in 2026, counting the projects that are still on our machine. December runs through the 25th. The jump came in October.</p></details>
+<details><summary>What was left out of the count?</summary><p>We removed repeated saves and the ones that only pass work from one AI conversation to another. Private projects are not among the 225. And none of these numbers says whether a project is good: the people who use it show that.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> the gas bill says the oven was on. The people who ate can say whether there was dinner.</p>
+<p class="guarde"><span>Remember this</span> Measure the tokens, but decide by what got finished and someone used.</p>
+</article>
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">How much would this cost if you paid per use?</h3>
+<p class="resposta">At the official API rates, our 30 days would be worth <b>US$29,216</b>. The 30 before that, US$15,617. That's not what we spent: INEMA uses AI on a subscription. It's what the same usage would cost on a running meter.</p>
+</div><figure><img alt="Card reader printing a very long strip of blank paper, with a red light" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<div class="barras" role="img" aria-label="Equivalent API value in the two 30-day periods"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:53.5%"></u></i><b>US$15,617</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>US$29,216</b></div></div>
+<div class="lab">
+<h4>Pick the model and token type and watch the price change</h4>
+<div class="ops" data-grupo role="group" aria-label="The model"><button type="button" data-ver="fable">Fable 5.2</button><button type="button" data-ver="opus">Opus 5.6</button><button type="button" data-ver="sonnet">Sonnet 5.6</button></div>
+<div class="ops" data-grupo role="group" aria-label="The token type"><button type="button" data-ver="cache">Rereading the chat</button><button type="button" data-ver="entra">Reading something new</button><button type="button" data-ver="sai">Writing</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="fable+cache"><h5>US$0.20 per million tokens</h5><p>What was already said in the chat.</p></div>
+<div class="cx" data-caso="fable+entra"><h5>US$8 per million tokens</h5><p>The prompt, a file, a result.</p></div>
+<div class="cx" data-caso="fable+sai"><h5>US$40 per million tokens</h5><p>The AI's answer, the most expensive type.</p></div>
+<div class="cx" data-caso="opus+cache"><h5>US$0.20 per million tokens</h5><p>What was already said in the chat.</p></div>
+<div class="cx" data-caso="opus+entra"><h5>US$4 per million tokens</h5><p>The prompt, a file, a result.</p></div>
+<div class="cx" data-caso="opus+sai"><h5>US$20 per million tokens</h5><p>The AI's answer, the most expensive type.</p></div>
+<div class="cx" data-caso="sonnet+cache"><h5>US$0.10 per million tokens</h5><p>What was already said in the chat.</p></div>
+<div class="cx" data-caso="sonnet+entra"><h5>US$2 per million tokens</h5><p>The prompt, a file, a result.</p></div>
+<div class="cx" data-caso="sonnet+sai"><h5>US$10 per million tokens</h5><p>The AI's answer, the most expensive type.</p></div>
+</div>
+<p class="mut">In our usage, adding up all models, rereading was 94% and writing was 0.5%. That's why a million tokens would cost US$0.72 on average.</p>
+</div>
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">The value of your usage next to your plan</h4></div>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“How much would my usage cost on the API?”</p></div><div><h5>You see</h5><p><code>If paid through the API: US$ 22,119</code> (the figure from our computer).</p></div><div><h5>If it goes wrong</h5><p>“Not in the price table”? A new model came out. Ask the AI to add the price from the official page to the kit's table.</p></div></li>
+<li><div><h5>You compare</h5><p>Check your receipt to see what you pay for your subscription over the same period.</p></div><div><h5>You see</h5><p>Whether the API value is higher than, equal to, or lower than your plan.</p></div><div><h5>If it goes wrong</h5><p>Came out much lower? Maybe a cheaper plan would be enough. Look at one more month before switching.</p></div></li>
+</ol>
+<div class="quiz"><h4>Check that it's clear</h4>
+<p>Caio subscribes to a plan. The kit showed US$800, and Caio thought a bill was coming. Is it?</p>
+<div class="ops"><button type="button" data-q="ok|Right. It's what it would cost through the API. Caio is only charged for the plan.">No, it's just a comparison</button><button type="button" data-q="The kit doesn't charge or notify anyone. It only adds things up on the computer.">Yes, at the end of the month</button><button type="button" data-q="The plan has a usage limit, but the kit's number isn't a charge.">Only if it tops US$1,000</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>Why did the value go up more than the tokens?</summary><p>Tokens grew 59% and the value grew 87%. The price depends on the model and the token type, not just the amount. Using a more expensive model or asking for longer texts raises the bill without raising the total as much.</p></details>
+<details><summary>What could make this value wrong?</summary><p>The Codex figure is a minimum: we used the price for short prompts, and long prompts cost more. A model with no price in the table is left out. And prices change: our table shows the date it was checked.</p></details>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> at an all-you-can-eat pizza place, you can add up what each slice would cost on its own. You still pay the all-you-can-eat price.</p>
+<p class="guarde"><span>Remember this</span> The API value is a yardstick, not a bill.</p>
+</article>
+
+<div class="lado"><h3>The 3 questions side by side</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Question</th><th>Oct 27 to Nov 25</th><th>Nov 26 to Dec 25</th><th>Change</th></tr></thead><tbody>
+<tr><th>1 · How much I used</th><td data-c="Oct 27 to Nov 25">25.6 billion tokens</td><td data-c="Nov 26 to Dec 25">40.7 billion tokens</td><td data-c="Change">+59%</td></tr>
+<tr><th>2 · What came out: public projects</th><td data-c="Oct 27 to Nov 25">142</td><td data-c="Nov 26 to Dec 25">225</td><td data-c="Change">+58%</td></tr>
+<tr><th>2 · What came out: saved changes</th><td data-c="Oct 27 to Nov 25">3,011</td><td data-c="Nov 26 to Dec 25">6,045</td><td data-c="Change">+101%</td></tr>
+<tr><th>3 · What it would cost via API</th><td data-c="Oct 27 to Nov 25">US$15,617</td><td data-c="Nov 26 to Dec 25">US$29,216</td><td data-c="Change">+87%</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Two questions before you use these numbers</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>So did INEMA save US$29,000?</h3>
+<figure class="q-img"><img alt="A plain black card next to a tall stack of blank paper" height="505" loading="lazy" src="../assets/questao-1.jpg" width="900"></figure>
+<p class="sub">We can't say that. People who pay per use use less. They pick cheaper models and cut what they don't need.</p>
+<div class="duas">
+<div class="bloco"><h3>What the number shows</h3><ul class="lista sim">
+<li><div><strong>How big the usage is</strong><span>in a measure everyone understands: money.</span></div></li>
+<li><div><strong>The risk of switching blind</strong><span>moving the same routine to the API would create a bill that big.</span></div></li></ul></div>
+<div class="bloco"><h3>What it doesn't show</h3><ul class="lista">
+<li><div><strong>How much we pay</strong><span>the price of our subscriptions is not part of this math.</span></div></li>
+<li><div><strong>Profit</strong><span>a free, open project doesn't turn into income on its own.</span></div></li></ul></div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> if you ate ten slices at an all-you-can-eat place, you didn't save the price of ten slices. Paying for each one, you would have stopped sooner.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Does using more tokens mean better work?</h3>
+<figure class="q-img"><img alt="Chrome faucet filling a glass that is already overflowing" height="505" loading="lazy" src="../assets/questao-2.jpg" width="900"></figure>
+<p class="sub">No. A high number can mean output or waste. Look at both sides before you celebrate.</p>
+<div class="duas">
+<div class="bloco"><h3>Signs of real output</h3><ul class="lista sim">
+<li><div><strong>Projects go up too</strong><span>in our case, 59% more tokens and 58% more public projects.</span></div></li>
+<li><div><strong>Someone uses the results</strong><span>a student, a client, you.</span></div></li></ul></div>
+<div class="bloco"><h3>Signs of waste</h3><ul class="lista">
+<li><div><strong>Endless chats</strong><span>the AI rereads everything with each answer. A new topic calls for a new chat.</span></div></li>
+<li><div><strong>Top-priced model for it all</strong><span>a smaller model can handle a simple task.</span></div></li></ul></div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> an open faucet shows that water is coming out, not that the glass needed it.</p>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">What it costs</p>
+<h2>What is free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. Measuring uses no AI and creates no usage charges: it's just two programs adding up numbers on your computer. You need to already have Claude Code or Codex, which come with Claude and ChatGPT subscriptions; check the price on the official website.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 AI by subscription</h3><p class="mut">Reads the kit, runs the programs and explains the result. Uses a little of your plan's limit.</p></div>
+<div class="bloco"><h3>⚙️ Program on your machine</h3><p class="mut">Adds up the tokens, applies the prices and counts the projects. Uses nothing.</p></div>
+<div class="bloco"><h3>🔌 Service API</h3><p class="mut">None. The kit uses API prices only to do the math.</p></div>
+</div>
+<table class="tabela empilha">
+<thead><tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where you switch models</th></tr></thead><tbody>
+<tr><td>Read the prompt and download the kit</td><td data-c="Who does it">🧠 Claude Code or Codex</td><td data-c="What it uses">your plan's limit</td><td data-c="Where you switch models">in the session you opened</td></tr>
+<tr><td>Add up the tokens and the API value</td><td data-c="Who does it">⚙️ Program</td><td data-c="What it uses">nothing</td><td data-c="Where you switch models">uses no model</td></tr>
+<tr><td>Count projects and changes</td><td data-c="Who does it">⚙️ Program</td><td data-c="What it uses">nothing</td><td data-c="Where you switch models">uses no model</td></tr>
+<tr><td>Explain the result</td><td data-c="Who does it">🧠 Claude Code or Codex</td><td data-c="What it uses">your plan's limit</td><td data-c="Where you switch models">in the session you opened</td></tr>
+</tbody></table>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>What you need, and what the kit doesn't promise</h2>
+<div class="duas">
+<div class="bloco"><h3>You need</h3><ul class="lista sim">
+<li><div><strong>Claude Code or Codex already in use</strong><span>The kit reads the records they keep. The chat website and app don't keep these records.</span></div></li>
+<li><div><strong>Python 3.8 or newer</strong><span>It's the language the kit is written in. If it's missing, your AI installs it once you say yes. Tested on Linux on December 26, 2026.</span></div></li>
+<li><div><strong>Git, only to count projects</strong><span>It's the program that saves each version. Without it, the usage meter works the same.</span></div></li>
+<li><div><strong>60 days of records to compare the month</strong><span>Claude Code keeps 30 unless you change that. With less, the kit compares a shorter period.</span></div></li></ul></div>
+<div class="bloco"><h3>The kit doesn't promise</h3><ul class="lista">
+<li><div><strong>To count everything</strong><span>Automated tasks that leave no record are left out, and so are other computers.</span></div></li>
+<li><div><strong>To match your bill</strong><span>It's a comparison with API list prices, without taxes or discounts.</span></div></li>
+<li><div><strong>To say whether it was worth it</strong><span>It shows usage, output, and value. The decision is yours.</span></div></li></ul></div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What's in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you find out how much AI you use, what got finished, and what it would cost on the API. For that, you get the pieces below, in a single folder, for free.</p>
+<div class="duas">
+<div class="bloco"><h3>The two programs</h3><ul class="lista sim">
+<li><div><strong>Usage meter</strong><span>adds up Claude Code and Codex tokens and shows their value on the API.</span></div></li>
+<li><div><strong>Output counter</strong><span>counts projects and saved changes over the same period.</span></div></li>
+<li><div><strong>Answers in three languages</strong><span>Portuguese, English, and Spanish.</span></div></li></ul></div>
+<div class="bloco"><h3>And what comes with them</h3><ul class="lista sim">
+<li><div><strong>Price table</strong><span>with the date and the two official pages.</span></div></li>
+<li><div><strong>Our own case in data</strong><span>INEMA's totals by week and by month, so you can redo the math.</span></div></li>
+<li><div><strong>Method</strong><span>where each number came from and what was left out.</span></div></li>
+<li><div><strong>Playbook</strong><span>how to build the meter from scratch.</span></div></li>
+<li><div><strong>11 automated tests</strong><span>they check the totals, the prices, and the languages.</span></div></li></ul></div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Get the kit</p>
+<h2>Paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> or <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> on the computer where you work with AI.</p></li>
+<li><p>Paste the prompt. The AI explains the kit and waits for your OK before downloading.</p></li>
+<li><p>Read the result. Then go back to <a href="#parte-2">part 2</a> to list what got done.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>The text is for the AI. You just copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">I want to measure how much AI I use on this computer, what got finished, and how much it would cost on the API. Use the kit at https://github.com/inematds/40bilhoes, answer in English using plain language, and use --idioma en with both programs (medir.py and produzi.py).
+1. Read the README and tell me in a few lines what the kit reads and what it does not send. Wait for my yes before downloading.
+2. Run the tests and then the meter for the last 30 days. Show the tokens, the equivalent value on the API, and the change. If the program says it can't compare, use the period it suggests.
+3. Ask me which folder my projects are in and run the output counter for the same period.
+4. Put it all together in one table: how much I used, what came out, how much it would cost on the API.
+5. Ask me how much I pay for my subscription, whether I often hit the plan's limit, and what got finished that the program can't see. Only then tell me whether the plan seems to have room to spare, to be the right size, or to be too big.
+The API value is a comparison, not my bill: don't call it spending or savings. Don't show excerpts from my conversations and don't make up numbers.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to look?</h3><p class="mut">Our <a href="#jeitos">own case</a> is on this page, with nothing to install.</p></div>
+<div class="bloco"><h3>Where to download?</h3><p class="mut">Your AI downloads it for you. The repository is <a href="https://github.com/inematds/40bilhoes" target="_blank" rel="noopener">github.com/inematds/40bilhoes</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/40bilhoes/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/40bilhoes/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project on video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>Where each number comes from</h2>
+<div class="numeros">
+<div class="numero"><b>40.7B</b><span>tokens, from November 26 to December 25, 2026. Claude figures come from telemetry, the meter built into Claude Code. Codex figures come from session logs.</span></div>
+<div class="numero"><b>US$29,216</b><span>at official API prices, checked on December 26, 2026. This is not money spent.</span></div>
+<div class="numero"><b>225</b><span>new public projects on INEMA's GitHub during the period, not counting copies of other people's projects.</span></div>
+<div class="numero"><b>11 of 11</b><span>kit tests passing on December 26, 2026, using made-up records.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Price sources: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a> and <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI</a> (in English). How long records are kept: <a href="https://code.claude.com/docs/en/claude-directory" target="_blank" rel="noopener">Claude Code documentation</a> (in English). The calculations and limits are explained in the <a href="https://github.com/inematds/40bilhoes/blob/main/METODO.md" target="_blank" rel="noopener">method</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you measure</h2>
+<div class="faq">
+<details><summary>Does the kit read my conversations?</summary><p>It opens the files where they are stored and pulls only the usage numbers, the date, and the model. It doesn't show any text and doesn't use the internet. The result stays on your computer and in the chat with your AI.</p></details>
+<details><summary>I only use ChatGPT and Claude in the browser. Will it work?</summary><p>Not for measuring: the website doesn't save that record on your computer. Our case and the list in part 2 are still useful to you.</p></details>
+<details><summary>I have two computers. How do I add them up?</summary><p>Run the kit on each one, for the same time period, and add the results. It only sees the computer it's on.</p></details>
+<details><summary>My number came out much lower than 40 billion. Is that low?</summary><p>No. Ours includes routines that run day and night. Compare yourself with yourself, last month.</p></details>
+<details><summary>Should I switch from the subscription to the API?</summary><p>Measure for two months first. If the API cost is lower than your plan in both, consider a smaller plan or pay-as-you-go.</p></details>
+<details><summary>Can I measure other AIs?</summary><p>Right now, only Claude Code and Codex. The <a href="https://github.com/inematds/40bilhoes/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a> shows how to add another one that saves usage data on your computer.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>If your AI charged by use, what would this month's bill be?</h2>
+<p>The guide and the 40 Bilhões kit are free at inema.club, right on the web.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and measure</a></div>
+<p class="tresv"><a href="#jeitos">Our case</a> · <a href="https://github.com/inematds/40bilhoes/blob/main/PLAYBOOK.en.md">Build from scratch (playbook)</a> · <a href="https://github.com/inematds/40bilhoes">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>40 Billion · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/40bilhoes" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay", "proximo": "Next: ", "voltar": "Back: ", "pegar": "Get the kit", "ainda": "Not quite. "};
+(function(){
+  var K='40bilhoes-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>
