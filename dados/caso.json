@@ -217,74 +217,67 @@
   {
    "mes": "2026-01",
    "commits": 443,
-   "projetos_publicos": 30,
-   "videos_publicos": 0
+   "projetos_publicos": 30
   },
   {
    "mes": "2026-02",
    "commits": 510,
-   "projetos_publicos": 22,
-   "videos_publicos": 0
+   "projetos_publicos": 22
   },
   {
    "mes": "2026-03",
    "commits": 476,
-   "projetos_publicos": 50,
-   "videos_publicos": 914
+   "projetos_publicos": 50
   },
   {
    "mes": "2026-04",
    "commits": 509,
-   "projetos_publicos": 36,
-   "videos_publicos": 3006
+   "projetos_publicos": 36
   },
   {
    "mes": "2026-05",
    "commits": 619,
-   "projetos_publicos": 59,
-   "videos_publicos": 2193
+   "projetos_publicos": 59
   },
   {
    "mes": "2026-06",
    "commits": 703,
-   "projetos_publicos": 94,
-   "videos_publicos": 2462
+   "projetos_publicos": 94
   },
   {
    "mes": "2026-07",
    "commits": 1478,
-   "projetos_publicos": 56,
-   "videos_publicos": 2095
+   "projetos_publicos": 56
   },
   {
    "mes": "2026-08",
    "commits": 1212,
-   "projetos_publicos": 50,
-   "videos_publicos": 1349
+   "projetos_publicos": 50
   },
   {
    "mes": "2026-09",
    "commits": 1861,
-   "projetos_publicos": 123,
-   "videos_publicos": 545
+   "projetos_publicos": 123
   },
   {
    "mes": "2026-10",
    "commits": 3516,
-   "projetos_publicos": 200,
-   "videos_publicos": 1296
+   "projetos_publicos": 200
   },
   {
    "mes": "2026-11",
    "commits": 3494,
-   "projetos_publicos": 157,
-   "videos_publicos": 1486
+   "projetos_publicos": 157
   },
   {
    "mes": "2026-12",
    "commits": 5414,
-   "projetos_publicos": 206,
-   "videos_publicos": 1381
+   "projetos_publicos": 206
   }
- ]
+ ],
+ "videos_publicos_2026": {
+  "de": "2026-03",
+  "ate": "2026-12-25",
+  "total": 16727
+ }
 }

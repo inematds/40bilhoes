@@ -1,0 +1,44 @@
+{
+ "pt": {
+  "virgula": ",", "mi": "milhões", "bi": "bilhões", "mil": "mil",
+  "nada": "Não achei uso do Claude Code nem do Codex neste computador.",
+  "periodo": "De {de} a {ate} ({dias} dias fechados)",
+  "tokens": "Tokens:", "api": "Se fosse pela API:", "antes": "Janela anterior:", "mudanca": "Mudança em tokens:",
+  "sem_comparar": "Sem comparação: os registros do {serv} começam em {dia}. A janela anterior está incompleta.",
+  "tente": "Para comparar, use --dias {n}.",
+  "modelos": "Por modelo:", "sem_preco": "Sem preço na tabela (fora do valor em US$):",
+  "aviso": "É o valor equivalente em API, não a sua fatura. Preços conferidos em {data}.",
+  "p_nada": "Não achei projetos com git nesta pasta.",
+  "p_projetos": "Projetos em que você mexeu:", "p_commits": "Mudanças gravadas (commits):", "p_novos": "Projetos novos:",
+  "p_antes": "antes: {n}", "p_autores": "Contei só as mudanças de: {quem}. Outro e-mail? Use --autor.",
+  "p_aviso": "Commit mostra que houve trabalho. Se ele prestou, quem diz é você."
+ },
+ "en": {
+  "virgula": ".", "mi": "million", "bi": "billion", "mil": "thousand",
+  "nada": "No Claude Code or Codex usage found on this computer.",
+  "periodo": "From {de} to {ate} ({dias} full days)",
+  "tokens": "Tokens:", "api": "If paid through the API:", "antes": "Previous window:", "mudanca": "Change in tokens:",
+  "sem_comparar": "No comparison: {serv} records start on {dia}. The previous window is incomplete.",
+  "tente": "To compare, use --dias {n}.",
+  "modelos": "By model:", "sem_preco": "Not in the price table (left out of the US$ value):",
+  "aviso": "This is the API-equivalent value, not your bill. Prices checked on {data}.",
+  "p_nada": "No git projects found in this folder.",
+  "p_projetos": "Projects you worked on:", "p_commits": "Saved changes (commits):", "p_novos": "New projects:",
+  "p_antes": "before: {n}", "p_autores": "Only counted changes by: {quem}. Another email? Use --autor.",
+  "p_aviso": "A commit shows that work happened. Whether it was any good is for you to say."
+ },
+ "es": {
+  "virgula": ",", "mi": "millones", "bi": "mil millones", "mil": "mil",
+  "nada": "No encontré uso de Claude Code ni de Codex en esta computadora.",
+  "periodo": "Del {de} al {ate} ({dias} días cerrados)",
+  "tokens": "Tokens:", "api": "Si fuera por la API:", "antes": "Ventana anterior:", "mudanca": "Cambio en tokens:",
+  "sem_comparar": "Sin comparación: los registros de {serv} empiezan el {dia}. La ventana anterior está incompleta.",
+  "tente": "Para comparar, usa --dias {n}.",
+  "modelos": "Por modelo:", "sem_preco": "Sin precio en la tabla (fuera del valor en US$):",
+  "aviso": "Es el valor equivalente en API, no tu factura. Precios revisados el {data}.",
+  "p_nada": "No encontré proyectos con git en esta carpeta.",
+  "p_projetos": "Proyectos en los que trabajaste:", "p_commits": "Cambios guardados (commits):", "p_novos": "Proyectos nuevos:",
+  "p_antes": "antes: {n}", "p_autores": "Solo conté los cambios de: {quem}. ¿Otro correo? Usa --autor.",
+  "p_aviso": "Un commit muestra que hubo trabajo. Si sirvió, lo dices tú."
+ }
+}

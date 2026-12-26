@@ -7,20 +7,28 @@ nenhum texto das conversas: só somas. Preços em precos.json (com data e fonte;
   python3 medir.py              últimos 30 dias, comparados com os 30 anteriores
   python3 medir.py --dias 7     outra janela
   python3 medir.py --json       a mesma resposta em JSON
+  python3 medir.py --idioma en  resposta em inglês (ou es, em espanhol)
+
+O Claude Code apaga registros com mais de 30 dias (configuração cleanupPeriodDays). Quando a janela anterior não está
+inteira no computador, o programa diz isso e não mostra a mudança.
 """
 import argparse, collections, concurrent.futures as cf, datetime as dt, glob, json, os, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PRECOS = json.load(open(os.path.join(AQUI, 'precos.json'), encoding='utf-8'))
+TEXTOS = json.load(open(os.path.join(AQUI, 'textos.json'), encoding='utf-8'))
+FOLGA = 3  # dias sem uso tolerados no começo da janela anterior
 
 
 def dia(ts):
     return dt.datetime.fromisoformat(ts.replace('Z', '+00:00')).astimezone().strftime('%Y-%m-%d')
 
 
-def preco_claude(modelo):
+def preco_claude(modelo, pedido=0):
+    """pedido = tokens que entram na chamada: alguns modelos custam mais acima de um tamanho."""
     m = re.sub(r'-20\d{6}$', '', modelo).replace('claude-', '', 1)
-    return PRECOS['claude'].get(m)
+    longo = PRECOS['claude_longo'].get(m)
+    return longo['precos'] if longo and pedido > longo['acima_de'] else PRECOS['claude'].get(m)
 
 
 def valor_claude(modelo, u):
@@ -28,7 +36,7 @@ def valor_claude(modelo, u):
     e, r, s = (u.get(k) or 0 for k in ('input_tokens', 'cache_read_input_tokens', 'output_tokens'))
     w = u.get('cache_creation_input_tokens') or 0
     w1 = min(w, (u.get('cache_creation') or {}).get('ephemeral_1h_input_tokens') or 0)
-    p = preco_claude(modelo)
+    p = preco_claude(modelo, e + w + r)
     usd = None if not p else (e * p[0] + (w - w1) * p[1] + w1 * p[2] + r * p[3] + s * p[4]) / 1e6
     return e + w + r + s, usd
 
@@ -125,58 +133,75 @@ def medir(casa, dias, hoje=None, processos=None):
             for o in ex.map(_ler, lista, chunksize=20):
                 tudo.update(o)
     r = {j: {'tokens': 0, 'usd': 0.0, 'respostas': 0, 'modelos': collections.Counter()} for j in ('agora', 'antes')}
-    sem = collections.Counter()
+    sem, primeiro, usados = collections.Counter(), {}, set()
     for linhas in tudo.values():
         for d, serv, modelo, n, usd in linhas:
+            primeiro[serv] = min(d, primeiro.get(serv, d))
             if not corte[1] <= d < str(hoje):  # só dias fechados
                 continue
             j = r['agora' if d >= corte[0] else 'antes']
+            if d >= corte[0]:
+                usados.add(serv)
             j['tokens'] += n
             j['usd'] += usd or 0
             j['respostas'] += 1
             j['modelos'][f'{serv} · {modelo}'] += n
             if usd is None and n:
                 sem[modelo] += n
-    return {'dias': dias, 'de': corte[0], 'ate': str(hoje - dt.timedelta(days=1)), **r, 'sem_preco': dict(sem),
+    # serviço usado agora, mas sem registro desde o começo da janela anterior: comparar daria um crescimento falso
+    limite = str(dt.date.fromisoformat(corte[1]) + dt.timedelta(days=FOLGA))
+    falta = {s: primeiro[s] for s in usados if primeiro[s] > limite}
+    sugere = (hoje - dt.date.fromisoformat(max(falta.values()))).days // 2 if falta else None
+    return {'comparavel': not falta, 'registros_desde': falta, 'dias_para_comparar': sugere, 'dias': dias, 'de': corte[0], 'ate': str(hoje - dt.timedelta(days=1)), **r, 'sem_preco': dict(sem),
             'precos_em': PRECOS['conferido_em']}
 
 
-def gente(n):
-    for v, s in ((1e9, 'bilhões'), (1e6, 'milhões'), (1e3, 'mil')):
+def gente(n, tx):
+    for v, s in ((1e9, 'bi'), (1e6, 'mi'), (1e3, 'mil')):
         if n >= v:
-            return f'{n / v:.1f} {s}'.replace('.', ',')
+            return f'{n / v:.1f} {tx[s]}'.replace('.', tx['virgula'])
     return str(int(n))
+
+
+def dolar(v, tx):
+    s = f'{v:,.0f}' if v >= 100 else f'{v:,.2f}'
+    return 'US$ ' + (s if tx['virgula'] == '.' else s.translate(str.maketrans(',.', '.,')))
+
+
+def relatorio(r, tx):
+    ag, an = r['agora'], r['antes']
+    if not ag['tokens'] and not an['tokens']:
+        return tx['nada']
+    linha = lambda k, v: f"  {tx[k]:<24} {v}"
+    o = [tx['periodo'].format(**r), linha('tokens', gente(ag['tokens'], tx)), linha('api', dolar(ag['usd'], tx))]
+    if r['comparavel']:
+        o.append(linha('antes', f"{gente(an['tokens'], tx)} · {dolar(an['usd'], tx)}"))
+        if an['tokens']:
+            o.append(linha('mudanca', f"{100 * (ag['tokens'] / an['tokens'] - 1):+.0f}%"))
+    else:
+        nomes = {'claude': 'Claude Code', 'codex': 'Codex'}
+        o += ['  ' + tx['sem_comparar'].format(serv=nomes[s], dia=d) for s, d in sorted(r['registros_desde'].items())]
+        if 1 <= r['dias_para_comparar'] < r['dias']:
+            o.append('  ' + tx['tente'].format(n=r['dias_para_comparar']))
+    o.append('  ' + tx['modelos'])
+    o += [f'    {m}: {gente(n, tx)}' for m, n in ag['modelos'].most_common(6)]
+    if r['sem_preco']:
+        o.append(f"  {tx['sem_preco']} " + ', '.join(r['sem_preco']))
+    return '\n'.join(o + ['  ' + tx['aviso'].format(data=r['precos_em'])])
 
 
 def main():
     a = argparse.ArgumentParser(description='Tokens do Claude Code e do Codex e o valor equivalente na API.')
     a.add_argument('--dias', type=int, default=30)
+    a.add_argument('--idioma', choices=sorted(TEXTOS), default='pt')
     a.add_argument('--json', action='store_true')
     a.add_argument('--casa', default=os.path.expanduser('~'), help='pasta onde estão .claude e .codex')
     o = a.parse_args()
     if o.dias < 1:
         a.error('--dias precisa ser 1 ou mais')
     r = medir(o.casa, o.dias)
-    if o.json:
-        print(json.dumps(r, ensure_ascii=False, indent=1))
-        return 0
-    ag, an = r['agora'], r['antes']
-    if not ag['tokens'] and not an['tokens']:
-        print('Não achei uso do Claude Code nem do Codex neste computador.')
-        return 1
-    print(f"De {r['de']} a {r['ate']} ({r['dias']} dias fechados)")
-    print(f"  Tokens:                {gente(ag['tokens'])}")
-    print(f"  Se fosse pela API:     US$ {ag['usd']:,.2f}")
-    print(f"  Janela anterior:       {gente(an['tokens'])} · US$ {an['usd']:,.2f}")
-    if an['tokens']:
-        print(f"  Mudança em tokens:     {100 * (ag['tokens'] / an['tokens'] - 1):+.0f}%")
-    print('  Por modelo:')
-    for m, n in ag['modelos'].most_common(6):
-        print(f'    {m}: {gente(n)}')
-    if r['sem_preco']:
-        print('  Sem preço na tabela (fora do valor em US$): ' + ', '.join(r['sem_preco']))
-    print(f"  É o valor equivalente em API, não a sua fatura. Preços conferidos em {r['precos_em']}.")
-    return 0
+    print(json.dumps(r, ensure_ascii=False, indent=1) if o.json else relatorio(r, TEXTOS[o.idioma]))
+    return 0 if r['agora']['tokens'] or r['antes']['tokens'] else 1
 
 
 if __name__ == '__main__':
