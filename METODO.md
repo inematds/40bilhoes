@@ -12,6 +12,7 @@ Medido em 26/12/2026. Só dias fechados. Dados agregados em `dados/caso.json`; p
 
 - **Tokens** somam entrada, gravação e leitura de cache e saída. 94% são leitura de cache, a parte mais barata.
 - **Valor em API** é quanto custaria pagar por uso, no preço de tabela. Não é a fatura: o uso é por assinatura.
+- **Em real e no ano:** US$ 29.216 × R$ 5,6779 = R$ 165.886 em 30 dias. O ano é projeção, não medição: 12 × 30 dias = US$ 350.592, ou R$ 1.990.626. Com a janela anterior daria US$ 187.404, ou R$ 1.064.061. Dólar: PTAX de venda do Banco Central de 24/12/2026, sem impostos.
 - **Claude:** telemetria local do Claude Code (o medidor que vem dentro do programa e anota cada chamada), desde 13/10/2026. O custo por chamada bate com a tabela oficial. Conselheiro é um segundo modelo que opina no meio da resposta: ele entra no valor, mas os tokens dele não entram na contagem.
 - **Codex:** registros das sessões, no preço Standard de contexto curto. É um piso: contexto longo custa mais e modelos sem preço ficam de fora.
 - **Conferência:** onde há registro de conversa, telemetria e `medir.py` batem (24,6 e 24,3 bi; na sessão do meio da lista, as duas medições dão o mesmo número). Outros 8,6 bi são de 3.179 sessões automáticas que não deixam registro; por isso o `medir.py` mostra menos (31,7 bi).

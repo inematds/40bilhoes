@@ -6,7 +6,7 @@
 
 ## Qué es
 
-Quieres saber si la IA que pagas cada mes está valiendo la pena. Este kit gratuito lee los registros de Claude Code y de Codex en tu computadora y responde tres preguntas: cuánto usaste, qué quedó terminado y cuánto costaría eso pagando por uso, en la API. También trae el caso abierto de INEMA: 40,7 mil millones de tokens en 30 días (un token es un pedazo de palabra), lo que salió de ello y los US$ 29.216 que costaría en la API. Es un valor equivalente, no lo que se gastó.
+Quieres saber si la IA que pagas cada mes está valiendo la pena. Este kit gratuito lee los registros de Claude Code y de Codex en tu computadora y responde tres preguntas: cuánto usaste, qué quedó terminado y cuánto costaría eso pagando por uso, en la API. También trae el caso abierto de INEMA: 40,7 mil millones de tokens en 30 días (un token es un pedazo de palabra), lo que salió de ello y los US$ 29.216 que costaría en la API. Es un valor equivalente, no lo que se gastó. En reales brasileños, serían cerca de R$ 166 mil; al mismo ritmo, un año daría US$ 351 mil, o R$ 1,99 millones (proyección, con el dólar del 24/12/2026).
 
 ## 📖 Guía de uso
 

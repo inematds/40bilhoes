@@ -497,6 +497,11 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 .ba b{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.ba{grid-template-columns:5.2em 1fr auto;gap:8px;font-size:.86rem}}
 .lab .mut{margin-top:16px}
+.gigas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.giga{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;min-width:0;container-type:inline-size}
+.giga span{display:block;color:var(--mut);font-size:1.05rem;margin-bottom:10px}
+.giga b{display:block;white-space:nowrap;font:800 min(4rem,10.6cqw)/1.05 Sora,sans-serif;letter-spacing:-.03em;color:var(--amb-t)}
+@media(max-width:760px){.gigas{grid-template-columns:1fr;gap:12px}.giga{padding:20px 18px}}
 .nota-caso{border-left:3px solid var(--amb);padding:4px 0 4px 16px;margin:20px 0;color:var(--mut)}
 @media(max-width:640px){.tabela-wrap:has(.empilha){background:none}.tabela-wrap:has(.empilha)::before{display:none}}
 .parte .tabela-wrap,.lado .tabela-wrap{margin:18px 0}.lado h3{margin-top:38px}
@@ -534,6 +539,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. A sua IA roda tudo; você não precisa programar.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mede o Claude Code e o Codex no seu computador. O programa não envia nada.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Preços oficiais conferidos em 26/12/2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Neste ritmo, um ano na API daria R$ 1,99 milhão. <a href="#ano">Veja a conta</a>.</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="Notebook aberto com centenas de cubinhos de vidro acesos saindo da tela e se juntando na mesa" height="733" src="assets/hero.jpg" width="1100"/></figure>
@@ -613,8 +619,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">O seu uso em 30 dias, num número só</h4></div>
 <ol class="faz">
-<li><div><h5>Você pede à IA</h5><p>“Meça o meu uso com o kit 40bilhoes.”</p></div><div><h5>Aparece</h5><p><code>Tokens: 31,7 bilhões</code></p></div><div><h5>Se der errado</h5><p>“Não achei uso”? Quem só conversa no site do ChatGPT ou do Claude não tem esse registro no computador.</p></div></li>
-<li><div><h5>Você pede à IA</h5><p>“Cresceu em relação aos 30 dias anteriores?”</p></div><div><h5>Aparece</h5><p><code>Mudança em tokens: +26%</code></p></div><div><h5>Se der errado</h5><p>“Sem comparação”? É comum na primeira vez: o Claude Code só guarda 30 dias. Peça o período menor que o programa sugere.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Meça o meu uso com o kit 40bilhoes.”</p></div><div><h5>Aparece</h5><p><code>Tokens: 31,7 bilhões</code></p></div><div><h5>Se der errado</h5><p>A mensagem começa com “Não achei uso”? Quem só conversa no site do ChatGPT ou do Claude não tem esse registro no computador.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Cresceu em relação aos 30 dias anteriores?”</p></div><div><h5>Aparece</h5><p><code>Mudança em tokens: +26%</code></p></div><div><h5>Se der errado</h5><p>A mensagem começa com “Sem comparação”? O Claude Code só guarda 30 dias. Se o programa sugerir um período menor, peça para medir de novo com ele. Sem sugestão, espere juntar mais dias.</p></div></li>
 </ol>
 <p class="nota-caso"><b>Por que 31,7 aqui e 40,7 lá em cima?</b> Rodamos o kit no nosso computador. Ele soma as conversas que deixam registro; 40,7 inclui as rotinas automáticas, que não deixam e cresceram em dezembro. Por isso o crescimento também muda: 26% pelo kit, 59% com tudo.</p>
 <div class="quiz"><h4>Confira se ficou claro</h4>
@@ -631,7 +637,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <details><summary>Como não perder o registro antigo?</summary><p>O Claude Code apaga as conversas com mais de 30 dias, se você não mudar nada. Peça à sua IA: “aumente o prazo em que o Claude Code guarda as conversas para 90 dias”. Vale dali para a frente; o que já foi apagado não volta.</p></details>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> a luz de uma semana de férias contra a de um mês cheio não diz se você gasta mais.</p>
-<p class="guarde"><span>Guarde isto</span> Para saber se o total cresceu, compare dois períodos do mesmo tamanho.</p>
+<p class="guarde"><span>Guarde isto</span> Para saber se o total cresceu, compare dois períodos do mesmo tamanho. Se os tamanhos forem diferentes, compare os tokens por dia.</p>
 </article>
 
 <article class="parte" id="parte-2" aria-labelledby="p2h">
@@ -651,7 +657,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">A lista do que ficou pronto no seu mês</h4></div>
 <ol class="faz">
-<li><div><h5>Você pede à IA</h5><p>“Conte o que saiu da minha pasta de projetos nos mesmos 30 dias.”</p></div><div><h5>Aparece</h5><p><code>Projetos novos: 3 (antes: 1)</code>, com os seus números. O kit conta a sua pasta; os nossos 225 são só os públicos.</p></div><div><h5>Se der errado</h5><p>“Não achei projetos com git”? O git é o programa que grava cada versão. Sem ele, vá direto ao próximo item.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Conte o que saiu da minha pasta de projetos nos mesmos 30 dias.”</p></div><div><h5>Aparece</h5><p><code>Projetos novos: 3 (antes: 1)</code>, com os seus números. O kit conta a sua pasta; os nossos 225 são só os públicos.</p></div><div><h5>Se der errado</h5><p>A mensagem começa com “Não achei projetos com git”? O git é o programa que grava cada versão. Sem ele, vá direto ao próximo item.</p></div></li>
 <li><div><h5>Você escreve</h5><p>Cinco coisas que a IA ajudou a terminar e quem usou cada uma.</p></div><div><h5>Aparece</h5><p>A parte que nenhum programa conta: cliente atendido, aula dada, texto no ar.</p></div><div><h5>Se der errado</h5><p>Não chegou a cinco? É um aviso: muito uso e pouca coisa terminada.</p></div></li>
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
@@ -692,7 +698,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">O valor do seu uso ao lado do seu plano</h4></div>
 <ol class="faz">
-<li><div><h5>Você pede à IA</h5><p>“Quanto o meu uso custaria na API?”</p></div><div><h5>Aparece</h5><p><code>Se fosse pela API: US$ 22.119</code> (o do nosso computador).</p></div><div><h5>Se der errado</h5><p>“Sem preço na tabela”? Saiu um modelo novo. Peça à IA para pôr o preço da página oficial na tabela do kit.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Quanto o meu uso custaria na API?”</p></div><div><h5>Aparece</h5><p><code>Se fosse pela API: US$ 22.119</code> (o do nosso computador).</p></div><div><h5>Se der errado</h5><p>A linha começa com “Sem preço na tabela”? Saiu um modelo novo. Peça à IA para pôr o preço da página oficial na tabela do kit.</p></div></li>
 <li><div><h5>Você compara</h5><p>Olhe no recibo quanto paga de assinatura no mesmo período.</p></div><div><h5>Aparece</h5><p>Se o valor na API é maior, igual ou menor que o plano.</p></div><div><h5>Se der errado</h5><p>Deu bem menor? Talvez um plano mais barato já sirva. Olhe mais um mês antes de trocar.</p></div></li>
 </ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
@@ -714,6 +720,21 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <tr><th>2 · O que saiu: mudanças gravadas</th><td data-c="27 out a 25 nov">3.011</td><td data-c="26 nov a 25 dez">6.045</td><td data-c="Mudança">+101%</td></tr>
 <tr><th>3 · Quanto custaria na API</th><td data-c="27 out a 25 nov">US$ 15.617</td><td data-c="26 nov a 25 dez">US$ 29.216</td><td data-c="Mudança">+87%</td></tr>
 </tbody></table></div></div>
+</div></section>
+
+<section id="ano"><div class="wrap">
+<p class="kicker">Em reais e no ano</p>
+<h2>E no ano inteiro, quanto a API cobraria?</h2>
+<p class="sub">Os 30 dias foram medidos. O ano é uma projeção: 12 vezes esses 30 dias, se o ritmo não mudar.</p>
+<figure class="largo"><img alt="Banner: na API, neste ritmo, um ano daria US$ 351 mil, ou R$ 1,99 milhão. Fileira de cilindros de vidro cheios de cubos verdes" height="788" loading="lazy" src="assets/banner-ano.jpg" width="1400"/></figure>
+<div class="gigas">
+<div class="giga"><span>30 dias, em dólar</span><b>US$ 29 mil</b></div>
+<div class="giga"><span>30 dias, em real</span><b>R$ 166 mil</b></div>
+<div class="giga"><span>1 ano neste ritmo, em dólar</span><b>US$ 351 mil</b></div>
+<div class="giga"><span>1 ano neste ritmo, em real</span><b>R$ 1,99 milhão</b></div>
+</div>
+<p class="nota-caso"><b>Não é o que o INEMA gasta.</b> É o que a API cobraria pelo mesmo uso. E o ritmo muda: com o uso dos 30 dias anteriores, o ano daria US$ 187 mil, ou R$ 1,06 milhão.</p>
+<p class="sub" style="font-size:.93rem">Valores arredondados. Dólar a R$ 5,6779, a <a href="https://www.piranot.com.br/2026/12/24/noticias/economia/dolar-ptax-fecha-em-r-56779-nesta-quinta-feira-24-12-2026-veja-a/" target="_blank" rel="noopener">cotação oficial de venda do Banco Central (PTAX)</a> de 24/12/2026, sem impostos.</p>
 </div></section>
 
 <section id="importantes"><div class="wrap">
@@ -775,7 +796,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><strong>O Claude Code ou o Codex já em uso</strong><span>É o registro deles que o kit lê. O site e o aplicativo de conversa não deixam esse registro.</span></div></li>
 <li><div><strong>Python 3.8 ou mais novo</strong><span>É a linguagem do kit. Se faltar, a sua IA instala com o seu sim. Testado em Linux, em 26/12/2026.</span></div></li>
 <li><div><strong>Git, só para contar projetos</strong><span>É o programa que grava cada versão. Sem ele, o medidor de uso funciona igual.</span></div></li>
-<li><div><strong>60 dias de registro para comparar o mês</strong><span>O Claude Code guarda 30, se você não mudar. Com menos, o kit avisa e, quando dá, sugere um período menor para você pedir.</span></div></li></ul></div>
+<li><div><strong>60 dias de registro para comparar o mês</strong><span>O Claude Code guarda 30, se você não mudar. Com menos, o kit não mostra a comparação. Às vezes ele sugere um período menor; aí é só pedir para medir de novo com esse período.</span></div></li></ul></div>
 <div class="bloco"><h3>O kit não promete</h3><ul class="lista">
 <li><div><strong>Contar tudo</strong><span>Rotina automática que não deixa registro fica de fora, e outros computadores também.</span></div></li>
 <li><div><strong>Bater com a sua fatura</strong><span>É uma comparação com a tabela da API, sem impostos nem descontos.</span></div></li>

@@ -296,5 +296,26 @@
    "tokens": 8600000000
   },
   "arredondado": "só os tokens"
+ },
+ "cambio": {
+  "brl_por_usd": 5.6779,
+  "o_que": "PTAX de venda, Banco Central do Brasil",
+  "data": "2026-12-24",
+  "lido_em": "2026-12-26"
+ },
+ "projecao_ano": {
+  "o_que": "12 x a janela de 30 dias; projeção, não medição",
+  "ultimos30": {
+   "usd_30d": 29216,
+   "brl_30d": 165886,
+   "usd_ano": 350592,
+   "brl_ano": 1990626
+  },
+  "anteriores30": {
+   "usd_30d": 15617,
+   "brl_30d": 88672,
+   "usd_ano": 187404,
+   "brl_ano": 1064061
+  }
  }
 }

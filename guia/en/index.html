@@ -497,6 +497,11 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 .ba b{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.ba{grid-template-columns:5.2em 1fr auto;gap:8px;font-size:.86rem}}
 .lab .mut{margin-top:16px}
+.gigas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.giga{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;min-width:0;container-type:inline-size}
+.giga span{display:block;color:var(--mut);font-size:1.05rem;margin-bottom:10px}
+.giga b{display:block;white-space:nowrap;font:800 min(4rem,10.6cqw)/1.05 Sora,sans-serif;letter-spacing:-.03em;color:var(--amb-t)}
+@media(max-width:760px){.gigas{grid-template-columns:1fr;gap:12px}.giga{padding:20px 18px}}
 .nota-caso{border-left:3px solid var(--amb);padding:4px 0 4px 16px;margin:20px 0;color:var(--mut)}
 @media(max-width:640px){.tabela-wrap:has(.empilha){background:none}.tabela-wrap:has(.empilha)::before{display:none}}
 .parte .tabela-wrap,.lado .tabela-wrap{margin:18px 0}.lado h3{margin-top:38px}
@@ -520,11 +525,11 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="h-top">
 <h1>
 <span class="marcao"><span class="nm">40 Billion</span> <span class="esp">AI tokens in 30 days</span></span><span class="vh">: </span>
-<span class="manchete"><span class="l">You pay for AI monthly.</span> <span class="l">How much do you use?</span> <span class="l">Measure your usage now.</span></span>
+<span class="manchete"><span class="l">You pay for AI monthly.</span> <span class="l">Know how much you use?</span> <span class="l">Measure your usage now.</span></span>
 </h1>
-<p class="lead">INEMA used 40.7 billion tokens, the pieces of words that AI reads and writes, in 30 days. On the API, which charges by usage, that would be US$29,000. The guide walks through our case, and the kit measures yours: how much you used, what got done, and how much it would cost.</p>
+<p class="lead">INEMA used 40.7 billion tokens in 30 days. Tokens are the pieces of words that AI reads and writes. On the API, which charges by use, that would be US$29,000. The guide walks through our case, and the kit measures yours: how much you used, what got done, and how much it would cost.</p>
 </div>
-<figure class="f2"><img alt="40 Billion banner: a tall tower of glowing glass cubes, with a golden cube on top" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="40 Billion banner: a tall tower of glowing glass cubes with a gold cube on top" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copy the prompt and start</a>
@@ -534,9 +539,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. Your AI runs everything; you don't need to code.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measures Claude Code and Codex on your computer. The program sends nothing.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Official prices checked on December 26, 2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>At this pace, a year on the API would cost R$1.99 million. <a href="#ano">See the math</a>.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Open laptop with hundreds of glowing little glass cubes coming out of the screen and gathering on the table" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Open laptop with hundreds of glowing glass cubes coming out of the screen and gathering on the table" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main id="conteudo">
@@ -559,6 +565,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
+
+
 <section id="quem"><div class="wrap">
 <p class="kicker">Where to start</p>
 <h2>Pick the sentence that sounds like you</h2>
@@ -569,6 +579,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <a class="mp" href="#parte-3"><img alt="Man with a beard and a white shirt, at the office" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · What it would cost</span><b>“Is the subscription worth what I pay?”</b><span class="mp-d">You are deciding whether to subscribe, upgrade your plan, or pay as you go.</span></a>
 </div>
 </div></section>
+
+
+
+
 
 
 
@@ -599,6 +613,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
+
+
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 3 questions</p>
 <h2>Our case, and how to do yours</h2>
@@ -607,73 +625,79 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
+
+
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h">How much is heavy use?</h3>
-<p class="resposta">From November 26 to December 25, INEMA used <b>40.7 billion tokens</b> in Claude and Codex. In the 30 days before that, it was 25.6 billion: a 59% increase. Almost all of it, 94%, is the AI rereading its own conversation with every reply.</p>
+<p class="resposta">From November 26 to December 25, INEMA used <b>40.7 billion tokens</b> in Claude and Codex. In the 30 days before that, it was 25.6 billion: growth of 59%. Almost all of it, 94%, is the AI rereading its own conversation with every answer.</p>
 </div><figure><img alt="Glass jar full of glowing green marbles, with a golden marble on top" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
 <div class="lab">
-<h4>Change your view and see if it still looks like growth</h4>
-<div class="ops" data-grupo role="group" aria-label="The way of looking"><button type="button" data-ver="sem">Week by week</button><button type="button" data-ver="trinta">30 days vs. 30 days</button></div>
+<h4>Change how you look at it and see if it still looks like growth</h4>
+<div class="ops" data-grupo role="group" aria-label="How you look at it"><button type="button" data-ver="sem">Week by week</button><button type="button" data-ver="trinta">30 days vs. 30 days</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="sem"><h5>Up, down, up again</h5><div class="barras" role="img" aria-label="Tokens per week, in billions, from October 17 to December 25"><div class="ba"><span>Oct 17</span><i><u style="width:70.9%"></u></i><b>10.9</b></div><div class="ba"><span>Oct 24</span><i><u style="width:24.7%"></u></i><b>3.8</b></div><div class="ba"><span>Oct 31</span><i><u style="width:19.9%"></u></i><b>3.1</b></div><div class="ba"><span>Nov 7</span><i><u style="width:51.2%"></u></i><b>7.9</b></div><div class="ba"><span>Nov 14</span><i><u style="width:60.8%"></u></i><b>9.4</b></div><div class="ba"><span>Nov 21</span><i><u style="width:38.2%"></u></i><b>5.9</b></div><div class="ba"><span>Nov 28</span><i><u style="width:36.2%"></u></i><b>5.6</b></div><div class="ba"><span>Dec 5</span><i><u style="width:56.9%"></u></i><b>8.8</b></div><div class="ba"><span>Dec 12</span><i><u style="width:54.0%"></u></i><b>8.3</b></div><div class="ba"><span>Dec 19</span><i><u style="width:100.0%"></u></i><b>15.4</b></div></div><p>Billions of tokens per week, by the day it starts. The week of October 17 beats almost all the ones after it.</p></div>
+<div class="cx" data-caso="sem"><h5>Up, down, up again</h5><div class="barras" role="img" aria-label="Tokens per week, in billions, from October 17 to December 25"><div class="ba"><span>Oct 17</span><i><u style="width:70.9%"></u></i><b>10.9</b></div><div class="ba"><span>Oct 24</span><i><u style="width:24.7%"></u></i><b>3.8</b></div><div class="ba"><span>Oct 31</span><i><u style="width:19.9%"></u></i><b>3.1</b></div><div class="ba"><span>Nov 7</span><i><u style="width:51.2%"></u></i><b>7.9</b></div><div class="ba"><span>Nov 14</span><i><u style="width:60.8%"></u></i><b>9.4</b></div><div class="ba"><span>Nov 21</span><i><u style="width:38.2%"></u></i><b>5.9</b></div><div class="ba"><span>Nov 28</span><i><u style="width:36.2%"></u></i><b>5.6</b></div><div class="ba"><span>Dec 5</span><i><u style="width:56.9%"></u></i><b>8.8</b></div><div class="ba"><span>Dec 12</span><i><u style="width:54.0%"></u></i><b>8.3</b></div><div class="ba"><span>Dec 19</span><i><u style="width:100.0%"></u></i><b>15.4</b></div></div><p>Billions of tokens per week, by the day each week starts. The week of October 17 beats almost all the ones after it.</p></div>
 <div class="cx" data-caso="trinta"><h5>Now it shows: 59% more</h5><div class="barras" role="img" aria-label="Tokens in the two 30-day periods, in billions"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:62.8%"></u></i><b>25.6</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>40.7</b></div></div><p>Billions of tokens in each 30-day period. A long period mixes busy weeks with slow ones.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
 <h4 class="faca-t">Your 30-day usage in a single number</h4></div>
 <ol class="faz">
-<li><div><h5>You ask the AI</h5><p>“Measure my usage with the 40bilhoes kit.”</p></div><div><h5>You see</h5><p><code>Tokens: 31.7 billion</code></p></div><div><h5>If it goes wrong</h5><p>“No Claude Code or Codex usage found”? If you only chat on the ChatGPT or Claude website, your computer doesn't have this record.</p></div></li>
-<li><div><h5>You ask the AI</h5><p>“Did it grow compared with the previous 30 days?”</p></div><div><h5>You see</h5><p><code>Change in tokens: +26%</code></p></div><div><h5>If it goes wrong</h5><p>“No comparison”? That's common the first time: Claude Code only keeps 30 days. Ask for the shorter period the program suggests.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Measure my usage with the 40bilhoes kit.”</p></div><div><h5>You see</h5><p><code>Tokens: 31.7 billion</code></p></div><div><h5>If it goes wrong</h5><p>Starts with “No Claude Code or Codex usage found”? If you only chat on the ChatGPT or Claude website, your computer doesn't have this record.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Did it grow compared with the previous 30 days?”</p></div><div><h5>You see</h5><p><code>Change in tokens: +26%</code></p></div><div><h5>If it goes wrong</h5><p>Starts with “No comparison”? Claude Code only keeps 30 days. If the program suggests a shorter period, ask it to measure again with it. If not, wait until you have more days.</p></div></li>
 </ol>
-<p class="nota-caso"><b>Why 31.7 here and 40.7 up there?</b> We ran the kit on our computer. It adds up the conversations that leave a record. The 40.7 includes automated routines, which leave none and grew in December. That's why the growth differs too: 26% with the kit, 59% with everything.</p>
+<p class="nota-caso"><b>Why 31.7 here and 40.7 up above?</b> We ran the kit on our computer. It adds up the conversations that leave a record. The 40.7 includes automated routines, which don't leave one and grew in December. That's why the growth is different too: 26% with the kit, 59% with everything.</p>
 <div class="quiz"><h4>Check that it's clear</h4>
-<p>Ana measured the best week of the month and said Ana uses three times more AI. What's missing?</p>
-<div class="ops"><button type="button" data-q="The dollar amount changes along with the tokens. The doubt remains.">Convert it to dollars</button><button type="button" data-q="ok|Right. A good week against a weak one always looks like growth.">Compare two equal, long periods</button><button type="button" data-q="Adding more tools doesn't fix a lopsided comparison.">Add other tools</button></div>
+<p>Ana measured the best week of the month and said they use three times more AI. What's missing?</p>
+<div class="ops"><button type="button" data-q="The dollar amount changes along with the tokens. The doubt is still there.">Convert to dollars</button><button type="button" data-q="ok|Right. A strong week against a weak one always looks like growth.">Compare two long, equal periods</button><button type="button" data-q="Adding more tools doesn't fix a lopsided comparison.">Add other tools</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Going deeper</h4>
-<details><summary>Why does the AI reread so much?</summary><p>With every reply, it gets the whole conversation again. The repeated part is stored in the cache, a fast memory, and costs much less. That's why a long conversation piles up tokens quickly, even with short prompts.</p></details>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>Why does the AI reread so much?</summary><p>With every answer, it gets the whole conversation again. The repeated part is stored in the cache, a fast memory, and costs much less. That's why a long conversation piles up tokens quickly, even with short prompts.</p></details>
 <details><summary>Where did each part of the 40.7 billion come from?</summary><div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>The program</th><th>Oct 27 to Nov 25</th><th>Nov 26 to Dec 25</th></tr></thead><tbody>
 <tr><th>Claude</th><td data-c="Oct 27 to Nov 25">21.2 billion</td><td data-c="Nov 26 to Dec 25">33.2 billion</td></tr>
 <tr><th>Codex</th><td data-c="Oct 27 to Nov 25">4.4 billion</td><td data-c="Nov 26 to Dec 25">7.6 billion</td></tr>
 <tr><th>Total</th><td data-c="Oct 27 to Nov 25">25.6 billion</td><td data-c="Nov 26 to Dec 25">40.7 billion</td></tr>
-</tbody></table></div><p>The totals are rounded, so the parts may add up to slightly more.</p></details>
-<details><summary>How do you keep from losing old records?</summary><p>Claude Code deletes conversations older than 30 days if you don't change anything. Ask your AI: “increase how long Claude Code keeps conversations to 90 days.” It applies from then on. What was already deleted doesn't come back.</p></details>
+</tbody></table></div><p>The totals are rounded, so the parts may add up to a little more.</p></details>
+<details><summary>How can you keep from losing old records?</summary><p>Claude Code deletes conversations older than 30 days if you don't change anything. Ask your AI: “increase how long Claude Code keeps conversations to 90 days.” It applies from then on. What's already been deleted doesn't come back.</p></details>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> comparing the power bill for a vacation week with a full month's doesn't tell you if you're using more.</p>
-<p class="guarde"><span>Remember this</span> To see whether your total grew, compare two periods of the same length.</p>
+<p class="analogia"><b>Like in everyday life:</b> comparing the power bill for a vacation week with the one for a full month doesn't tell you if you're using more.</p>
+<p class="guarde"><span>Remember this</span> To know if your total grew, compare two periods of the same length. If the lengths differ, compare tokens per day.</p>
 </article>
+
+
 
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h">So what came out of all those tokens?</h3>
-<p class="resposta">In the same 30 days, INEMA opened <b>225 new public projects</b> and saved 6,045 changes to projects. The period before had 142 and 3,011. Videos are left out of the growth: for them, only the yearly total is reliable.</p>
+<p class="resposta">Over the same 30 days, INEMA started <b>225 new public projects</b> and saved 6,045 changes to projects. In the period before, it was 142 and 3,011. Videos are left out of the growth: for them, only the yearly total is reliable.</p>
 </div><figure><img alt="Factory conveyor belt with a long line of closed boxes, lit in blue" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
 <div class="lab">
-<h4>Switch what you count and see what grew</h4>
+<h4>Change what you count and see what grew</h4>
 <div class="ops" data-grupo role="group" aria-label="What to count"><button type="button" data-ver="pro">New projects</button><button type="button" data-ver="com">Saved changes</button><button type="button" data-ver="vid">Videos</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="pro"><h5>58% more</h5><div class="barras" role="img" aria-label="New public projects in the two 30-day windows"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:63.1%"></u></i><b>142</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>225</b></div></div><p>Open guides, tools, and courses, published on GitHub, the site where the code is stored. Almost the same pace as the tokens.</p></div>
-<div class="cx" data-caso="com"><h5>Twice as many</h5><div class="barras" role="img" aria-label="Saved changes in the two 30-day windows"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:49.8%"></u></i><b>3,011</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>6,045</b></div></div><p>Each saved change is called a commit. Some of them are made by automated routines.</p></div>
-<div class="cx" data-caso="vid"><h5>16,727 this year, with no growth to show</h5><p>These are the public videos on YouTube from March to December 25, 2026. Until September, most were automatic clips from livestreams. We changed systems along the way, so comparing the months would be misleading.</p></div>
+<div class="cx" data-caso="pro"><h5>58% more</h5><div class="barras" role="img" aria-label="New public projects in the two 30-day periods"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:63.1%"></u></i><b>142</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>225</b></div></div><p>Open guides, tools and courses, published on GitHub, the website where the code is stored. Almost the same pace as the tokens.</p></div>
+<div class="cx" data-caso="com"><h5>Twice as many</h5><div class="barras" role="img" aria-label="Saved changes in the two 30-day periods"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:49.8%"></u></i><b>3,011</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>6,045</b></div></div><p>Each saved change is called a commit. Some of them are made by automated routines.</p></div>
+<div class="cx" data-caso="vid"><h5>16,727 this year, with no growth to show</h5><p>These are the public videos on YouTube from March to December 25, 2026. Until September, most were clips cut automatically from livestreams. We switched systems along the way, so comparing the months would be misleading.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
 <h4 class="faca-t">The list of what got finished in your month</h4></div>
 <ol class="faz">
-<li><div><h5>You ask the AI</h5><p>“Count what came out of my projects folder in the same 30 days.”</p></div><div><h5>You see</h5><p><code>New projects: 3 (before: 1)</code>, with your own numbers. The kit counts your folder; our 225 are only the public ones.</p></div><div><h5>If it goes wrong</h5><p>“No git projects found”? Git is the program that saves each version. If you don't have it, go straight to the next item.</p></div></li>
-<li><div><h5>You write</h5><p>Five things the AI helped you finish and who used each one.</p></div><div><h5>You see</h5><p>The part no program can count: a client served, a class taught, a text published.</p></div><div><h5>If it goes wrong</h5><p>Didn't get to five? That's a warning sign: lots of use and little finished.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Count what came out of my projects folder over the same 30 days.”</p></div><div><h5>You see</h5><p><code>New projects: 3 (before: 1)</code>, with your own numbers. The kit counts your folder; our 225 are only the public ones.</p></div><div><h5>If it goes wrong</h5><p>Does the message start with “No git projects found”? Git is the program that saves each version. If you don't have it, go straight to the next item.</p></div></li>
+<li><div><h5>You write</h5><p>Five things the AI helped you finish and who used each one.</p></div><div><h5>You see</h5><p>The part no program can count: a client served, a class taught, a text published.</p></div><div><h5>If it goes wrong</h5><p>Couldn't get to five? That's a warning sign: lots of use and not much finished.</p></div></li>
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
-<p>Beto doubled the tokens and finished just one thing: the ordering system that Beto's store uses every day. Was it a bad month?</p>
-<div class="ops"><button type="button" data-q="The count doesn't know how big or useful each project is.">Yes, it's just one project</button><button type="button" data-q="Tokens measure the machine's effort, not the result.">No, because tokens doubled</button><button type="button" data-q="ok|Right. What counts is someone using what got finished.">No, the store uses it daily</button></div>
+<p>Beto doubled his tokens and finished just one thing: the ordering system his store uses every day. Was it a bad month?</p>
+<div class="ops"><button type="button" data-q="The count doesn't know how big or useful each project is.">Yes, because it's only one project</button><button type="button" data-q="Tokens measure the machine's effort, not the result.">No, because the tokens doubled</button><button type="button" data-q="ok|Right. What counts is someone using what got finished.">No, because the store uses it daily</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Dig deeper</h4>
-<details><summary>How did the 12 months go?</summary><div class="barras" role="img" aria-label="Saved changes per month in 2026"><div class="ba"><span>Jan</span><i><u style="width:8.3%"></u></i><b>443</b></div><div class="ba"><span>Feb</span><i><u style="width:9.5%"></u></i><b>510</b></div><div class="ba"><span>Mar</span><i><u style="width:8.9%"></u></i><b>476</b></div><div class="ba"><span>Apr</span><i><u style="width:9.5%"></u></i><b>509</b></div><div class="ba"><span>May</span><i><u style="width:11.6%"></u></i><b>619</b></div><div class="ba"><span>Jun</span><i><u style="width:13.1%"></u></i><b>703</b></div><div class="ba"><span>Jul</span><i><u style="width:27.6%"></u></i><b>1,478</b></div><div class="ba"><span>Aug</span><i><u style="width:22.7%"></u></i><b>1,212</b></div><div class="ba"><span>Sep</span><i><u style="width:34.8%"></u></i><b>1,861</b></div><div class="ba"><span>Oct</span><i><u style="width:65.7%"></u></i><b>3,516</b></div><div class="ba"><span>Nov</span><i><u style="width:65.3%"></u></i><b>3,494</b></div><div class="ba"><span>Dec</span><i><u style="width:100.0%"></u></i><b>5,350</b></div></div><p>Saved changes per month in 2026, counting the projects that are still on our machine. December runs through the 25th. The jump came in October.</p></details>
-<details><summary>What was left out of the count?</summary><p>We removed repeated saves and the ones that only pass work from one AI conversation to another. Private projects are not among the 225. And none of these numbers says whether a project is good: the people who use it show that.</p></details>
+<div class="fundo"><h4>Go deeper</h4>
+<details><summary>What did the 12 months look like?</summary><div class="barras" role="img" aria-label="Saved changes per month in 2026"><div class="ba"><span>Jan</span><i><u style="width:8.3%"></u></i><b>443</b></div><div class="ba"><span>Feb</span><i><u style="width:9.5%"></u></i><b>510</b></div><div class="ba"><span>Mar</span><i><u style="width:8.9%"></u></i><b>476</b></div><div class="ba"><span>Apr</span><i><u style="width:9.5%"></u></i><b>509</b></div><div class="ba"><span>May</span><i><u style="width:11.6%"></u></i><b>619</b></div><div class="ba"><span>Jun</span><i><u style="width:13.1%"></u></i><b>703</b></div><div class="ba"><span>Jul</span><i><u style="width:27.6%"></u></i><b>1,478</b></div><div class="ba"><span>Aug</span><i><u style="width:22.7%"></u></i><b>1,212</b></div><div class="ba"><span>Sep</span><i><u style="width:34.8%"></u></i><b>1,861</b></div><div class="ba"><span>Oct</span><i><u style="width:65.7%"></u></i><b>3,516</b></div><div class="ba"><span>Nov</span><i><u style="width:65.3%"></u></i><b>3,494</b></div><div class="ba"><span>Dec</span><i><u style="width:100.0%"></u></i><b>5,350</b></div></div><p>Saved changes per month in 2026, counting the projects that are still on our machine. December runs through the 25th. The jump came in October.</p></details>
+<details><summary>What was left out of the count?</summary><p>We removed duplicate saves and the ones that only hand off work from one AI conversation to another. Private projects aren't among the 225. And none of these numbers says whether a project is good: the people who use it show that.</p></details>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> the gas bill says the oven was on. The people who ate can say whether there was dinner.</p>
-<p class="guarde"><span>Remember this</span> Measure the tokens, but decide by what got finished and someone used.</p>
+<p class="analogia"><b>Like in everyday life:</b> the gas bill says the oven was on. Whether there was dinner is up to whoever ate it.</p>
+<p class="guarde"><span>Remember this</span> Measure the tokens, but decide based on what got finished and someone used.</p>
 </article>
 
 
@@ -681,43 +705,45 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p3h">How much would this cost if you paid per use?</h3>
-<p class="resposta">At the official API rates, our 30 days would be worth <b>US$29,216</b>. The 30 days before that, US$15,617. That's not what we spent: INEMA uses AI through a subscription. It's what the same usage would cost on a running meter.</p>
-</div><figure><img alt="Card machine spitting out a very long strip of blank paper, with a red light" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<p class="resposta">At the official API rates, our 30 days would be worth <b>US$29,216</b>. The 30 days before, US$15,617. That's not what we spent: INEMA uses AI through a subscription. It's what the same use would cost with the meter running.</p>
+</div><figure><img alt="Card machine printing out a very long blank paper strip, with a red light" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
 <div class="barras" role="img" aria-label="Equivalent API value in the two 30-day periods"><div class="ba"><span>Oct 27 to Nov 25</span><i><u style="width:53.5%"></u></i><b>US$15,617</b></div><div class="ba"><span>Nov 26 to Dec 25</span><i><u style="width:100.0%"></u></i><b>US$29,216</b></div></div>
 <div class="lab">
 <h4>Pick the model and token type and watch the price change</h4>
 <div class="ops" data-grupo role="group" aria-label="The model"><button type="button" data-ver="fable">Fable 5.2</button><button type="button" data-ver="opus">Opus 5.6</button><button type="button" data-ver="sonnet">Sonnet 5.6</button></div>
 <div class="ops" data-grupo role="group" aria-label="The token type"><button type="button" data-ver="cache">Rereading the chat</button><button type="button" data-ver="entra">Reading something new</button><button type="button" data-ver="sai">Writing</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="fable+cache"><h5>US$0.20 per million tokens</h5><p>What has already been said in the chat.</p></div>
+<div class="cx" data-caso="fable+cache"><h5>US$0.20 per million tokens</h5><p>What was already said in the chat.</p></div>
 <div class="cx" data-caso="fable+entra"><h5>US$8 per million tokens</h5><p>The prompt, a file, a result.</p></div>
 <div class="cx" data-caso="fable+sai"><h5>US$40 per million tokens</h5><p>The AI's answer, the most expensive type.</p></div>
-<div class="cx" data-caso="opus+cache"><h5>US$0.20 per million tokens</h5><p>What has already been said in the chat.</p></div>
+<div class="cx" data-caso="opus+cache"><h5>US$0.20 per million tokens</h5><p>What was already said in the chat.</p></div>
 <div class="cx" data-caso="opus+entra"><h5>US$4 per million tokens</h5><p>The prompt, a file, a result.</p></div>
 <div class="cx" data-caso="opus+sai"><h5>US$20 per million tokens</h5><p>The AI's answer, the most expensive type.</p></div>
-<div class="cx" data-caso="sonnet+cache"><h5>US$0.10 per million tokens</h5><p>What has already been said in the chat.</p></div>
+<div class="cx" data-caso="sonnet+cache"><h5>US$0.10 per million tokens</h5><p>What was already said in the chat.</p></div>
 <div class="cx" data-caso="sonnet+entra"><h5>US$2 per million tokens</h5><p>The prompt, a file, a result.</p></div>
 <div class="cx" data-caso="sonnet+sai"><h5>US$10 per million tokens</h5><p>The AI's answer, the most expensive type.</p></div>
 </div>
-<p class="mut">In our usage, adding up all models, rereading was 94% and writing, 0.5%. So a million tokens would cost US$0.72 on average.</p>
+<p class="mut">In our use, adding up all models, rereading was 94% and writing, 0.5%. So a million tokens would cost US$0.72 on average.</p>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
-<h4 class="faca-t">Your usage value next to your plan</h4></div>
+<h4 class="faca-t">The value of your use next to your plan</h4></div>
 <ol class="faz">
-<li><div><h5>You ask the AI</h5><p>“How much would my usage cost on the API?”</p></div><div><h5>You see</h5><p><code>If paid through the API: US$ 22,119</code> (the figure from our computer).</p></div><div><h5>If it goes wrong</h5><p>“Not in the price table”? A new model came out. Ask the AI to add the price from the official page to the kit's table.</p></div></li>
-<li><div><h5>You compare</h5><p>Check your receipt to see what you pay for your subscription over the same period.</p></div><div><h5>You see</h5><p>Whether the API value is higher than, equal to, or lower than your plan.</p></div><div><h5>If it goes wrong</h5><p>Came out much lower? A cheaper plan might be enough. Check one more month before switching.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“How much would my use cost on the API?”</p></div><div><h5>You see</h5><p><code>If paid through the API: US$ 22,119</code> (the figure from our computer).</p></div><div><h5>If it goes wrong</h5><p>Does the line start with “Not in the price table”? A new model came out. Ask the AI to add the price from the official page to the kit's table.</p></div></li>
+<li><div><h5>You compare</h5><p>Check your receipt to see what you pay for your subscription over the same period.</p></div><div><h5>You see</h5><p>Whether the API value is higher than, equal to, or lower than your plan.</p></div><div><h5>If it goes wrong</h5><p>Was it much lower? A cheaper plan might be enough. Watch one more month before switching.</p></div></li>
 </ol>
 <div class="quiz"><h4>Check that it's clear</h4>
-<p>Caio subscribes to a plan. The kit showed US$800, and he thought a bill was coming. Is it?</p>
-<div class="ops"><button type="button" data-q="ok|Right. It's what it would cost through the API. His charge is the plan price.">No, it's just a comparison</button><button type="button" data-q="The kit doesn't charge or notify anyone. It only adds things up on the computer.">Yes, at the end of the month</button><button type="button" data-q="The plan has a usage limit, but the kit's number isn't a charge.">Only if it tops US$1,000</button></div>
+<p>Caio has a subscription plan. The kit showed US$800, and he thought a bill was coming. Is it?</p>
+<div class="ops"><button type="button" data-q="ok|Right. It's what it would cost through the API. What he pays is the plan price.">No, it's just a comparison</button><button type="button" data-q="The kit doesn't charge or notify anyone. It only adds things up on the computer.">Yes, at the end of the month</button><button type="button" data-q="The plan has a usage limit, but the kit's number isn't a charge.">Only if it goes over US$1,000</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Digging deeper</h4>
-<details><summary>Why did the value rise more than the tokens?</summary><p>Tokens grew 59% and the value, 87%. The price depends on the model and the token type, not just the amount. Using a pricier model or asking for longer texts raises the API value without raising tokens as much.</p></details>
+<div class="fundo"><h4>Dig deeper</h4>
+<details><summary>Why did the value rise more than the tokens?</summary><p>Tokens grew 59% and the value, 87%. The price depends on the model and the token type, not just the amount. Using a more expensive model or asking for longer texts raises the API value without raising tokens as much.</p></details>
 <details><summary>What could make this value wrong?</summary><p>The Codex figure is a minimum: we used the short-prompt price, and long prompts cost more. A model with no price in the table is left out. And prices change: our table shows the date it was checked.</p></details>
 </div>
 <p class="analogia"><b>Like in everyday life:</b> at an all-you-can-eat pizza place, you can add up what each slice would cost on its own. You still pay the all-you-can-eat price.</p>
 <p class="guarde"><span>Remember this</span> The API value is a yardstick, not a bill.</p>
 </article>
+
+
 
 <div class="lado"><h3>The 3 questions side by side</h3>
 <div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Question</th><th>Oct 27 to Nov 25</th><th>Nov 26 to Dec 25</th><th>Change</th></tr></thead><tbody>
@@ -726,6 +752,27 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <tr><th>2 · What came out: saved changes</th><td data-c="Oct 27 to Nov 25">3,011</td><td data-c="Nov 26 to Dec 25">6,045</td><td data-c="Change">+101%</td></tr>
 <tr><th>3 · What it would cost via API</th><td data-c="Oct 27 to Nov 25">US$15,617</td><td data-c="Nov 26 to Dec 25">US$29,216</td><td data-c="Change">+87%</td></tr>
 </tbody></table></div></div>
+</div></section>
+
+
+
+
+
+
+
+<section id="ano"><div class="wrap">
+<p class="kicker">In Brazilian reais and per year</p>
+<h2>And over a whole year, how much would the API charge?</h2>
+<p class="sub">The 30 days were measured. The year is a projection: 12 times those 30 days, if the pace stays the same.</p>
+<figure class="largo"><img alt="Banner: on the API, at this pace, one year would cost US$351,000, or R$1.99 million. A row of glass cylinders filled with green cubes" height="788" loading="lazy" src="../assets/banner-ano-en.jpg" width="1400"/></figure>
+<div class="gigas">
+<div class="giga"><span>30 days, in US dollars</span><b>US$29,000</b></div>
+<div class="giga"><span>30 days, in reais</span><b>R$166,000</b></div>
+<div class="giga"><span>1 year at this pace, in US dollars</span><b>US$351,000</b></div>
+<div class="giga"><span>1 year at this pace, in reais</span><b>R$1.99 million</b></div>
+</div>
+<p class="nota-caso"><b>This is not what INEMA spends.</b> It is what the API would charge for the same usage. And the pace changes: based on usage in the previous 30 days, the year would come to US$187,000, or R$1.06 million.</p>
+<p class="sub" style="font-size:.93rem">Rounded values. Exchange rate of R$5.6779 per US dollar, the <a href="https://www.piranot.com.br/2026/12/24/noticias/economia/dolar-ptax-fecha-em-r-56779-nesta-quinta-feira-24-12-2026-veja-a/" target="_blank" rel="noopener">official selling rate from Brazil's Central Bank (PTAX)</a> on December 24, 2026, before taxes.</p>
 </div></section>
 
 
@@ -765,6 +812,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
+
+
 <section id="custos"><div class="wrap">
 <p class="kicker">How much it costs</p>
 <h2>What is free and what uses AI</h2>
@@ -785,21 +836,27 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 
 
+
+
+
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
 <h2>What you need, and what the kit doesn't promise</h2>
 <div class="duas">
 <div class="bloco"><h3>You need</h3><ul class="lista sim">
-<li><div><strong>Claude Code or Codex already in use</strong><span>The kit reads the logs they keep. The chat website and app don't leave these logs.</span></div></li>
-<li><div><strong>Python 3.8 or newer</strong><span>It's the language the kit is written in. If it's missing, your AI installs it once you say yes. Tested on Linux on December 26, 2026.</span></div></li>
+<li><div><strong>Claude Code or Codex already in use</strong><span>The kit reads their logs. The chat website and app don't keep these logs.</span></div></li>
+<li><div><strong>Python 3.8 or newer</strong><span>It's the kit's language. If it's missing, your AI installs it once you say yes. Tested on Linux on December 26, 2026.</span></div></li>
 <li><div><strong>Git, only to count projects</strong><span>It's the program that saves each version. Without it, the usage meter works the same.</span></div></li>
-<li><div><strong>60 days of logs to compare months</strong><span>Claude Code keeps 30, unless you change that. With less, the kit warns you and, when it can, suggests a shorter period for you to ask for.</span></div></li></ul></div>
-<div class="bloco"><h3>The kit doesn't promise to</h3><ul class="lista">
-<li><div><strong>Count everything</strong><span>Automated tasks that leave no log are left out, and so are other computers.</span></div></li>
-<li><div><strong>Match your bill</strong><span>It's a comparison with API list prices, without taxes or discounts.</span></div></li>
-<li><div><strong>Say if it was worth it</strong><span>It shows usage, output, and value. The decision is yours.</span></div></li></ul></div>
+<li><div><strong>60 days of logs to compare the month</strong><span>Claude Code keeps 30 unless you change it. With less, the kit doesn't show the comparison. Sometimes it suggests a shorter period. Then just ask it to measure again using that period.</span></div></li></ul></div>
+<div class="bloco"><h3>The kit doesn't promise</h3><ul class="lista">
+<li><div><strong>To count everything</strong><span>Automated routines that leave no log are left out, and so are other computers.</span></div></li>
+<li><div><strong>To match your bill</strong><span>It's a comparison with API list prices, without taxes or discounts.</span></div></li>
+<li><div><strong>To say if it was worth it</strong><span>It shows usage, output, and value. The decision is yours.</span></div></li></ul></div>
 </div>
 </div></section>
+
+
 
 <section id="kit"><div class="wrap">
 <p class="kicker">What's in the kit</p>
@@ -818,6 +875,10 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><strong>11 automated tests</strong><span>they check the totals, the prices, and the languages.</span></div></li></ul></div>
 </div>
 </div></section>
+
+
+
+
 
 
 
@@ -853,9 +914,17 @@ The API value is a comparison, not my bill: don't call it spending or savings. D
 
 
 
+
+
+
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Watch the project on video</h2>
+
+
+
+
 
 
 
@@ -881,6 +950,10 @@ The API value is a comparison, not my bill: don't call it spending or savings. D
 
 
 
+
+
+
+
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Questions</p>
 <h2>Questions before you measure</h2>
@@ -893,6 +966,10 @@ The API value is a comparison, not my bill: don't call it spending or savings. D
 <details><summary>Can I measure other AIs?</summary><p>Right now, only Claude Code and Codex. The <a href="https://github.com/inematds/40bilhoes/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a> shows how to add another one that saves usage data on your computer.</p></details>
 </div>
 </div></div></section>
+
+
+
+
 
 
 

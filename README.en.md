@@ -6,7 +6,7 @@
 
 ## What it is
 
-You want to know whether the AI you pay for every month is worth it. This free kit reads the Claude Code and Codex logs on your computer and answers three questions: how much you used, what got finished, and how much it would cost if you paid per use, through the API (the pay-as-you-go access to these AI models). It also includes INEMA's own case, open for anyone to see: 40.7 billion tokens in 30 days (a token is a piece of a word), what came out of them, and the US$ 29,216 they would cost on the API. This is an equivalent value, not what was actually spent.
+You want to know whether the AI you pay for every month is worth it. This free kit reads the Claude Code and Codex logs on your computer and answers three questions: how much you used, what got finished, and how much it would cost if you paid per use, through the API (the pay-as-you-go access to these AI models). It also includes INEMA's own case, open for anyone to see: 40.7 billion tokens in 30 days (a token is a piece of a word), what came out of them, and the US$ 29,216 they would cost on the API. This is an equivalent value, not what was actually spent. In Brazilian reais, that is about R$ 166,000; at the same pace, a year would come to US$ 351,000, or R$ 1.99 million (a projection, at the exchange rate of December 24, 2026).
 
 ## 📖 User guide
 
