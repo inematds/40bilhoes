@@ -1,0 +1,290 @@
+{
+ "medido_em": "2026-12-26",
+ "precos_em": "2026-12-26",
+ "ultimos30": {
+  "de": "2026-11-26",
+  "ate": "2026-12-25",
+  "tokens": 40744198018,
+  "claude": 33158573909,
+  "codex": 7585624109,
+  "cache_pct": 94.4,
+  "saida": 198174933,
+  "chamadas": 276977,
+  "usd_claude": 25933,
+  "usd_codex": 3282,
+  "usd": 29216,
+  "commits": 6045,
+  "projetos_publicos": 225
+ },
+ "anteriores30": {
+  "de": "2026-10-27",
+  "ate": "2026-11-25",
+  "tokens": 25584987761,
+  "claude": 21163512601,
+  "codex": 4421475160,
+  "cache_pct": 94.9,
+  "saida": 117670836,
+  "chamadas": 174547,
+  "usd_claude": 14322,
+  "usd_codex": 1295,
+  "usd": 15617,
+  "commits": 3011,
+  "projetos_publicos": 142
+ },
+ "total": {
+  "de": "2026-10-13",
+  "ate": "2026-12-25",
+  "tokens": 82052967241,
+  "claude": 69367715566,
+  "codex": 12685251675,
+  "cache_pct": 94.7,
+  "saida": 381977465,
+  "chamadas": 542403,
+  "usd_claude": 48745,
+  "usd_codex": 6325,
+  "usd": 55070,
+  "commits": 10987,
+  "projetos_publicos": 478
+ },
+ "dezembro_ate_25": {
+  "de": "2026-12-01",
+  "ate": "2026-12-25",
+  "tokens": 35508954780,
+  "claude": 30075608344,
+  "codex": 5433346436,
+  "cache_pct": 94.3,
+  "saida": 178490114,
+  "chamadas": 241819,
+  "usd_claude": 23727,
+  "usd_codex": 2852,
+  "usd": 26579,
+  "commits": 5350,
+  "projetos_publicos": 202
+ },
+ "semanas": [
+  {
+   "de": "2026-10-17",
+   "ate": "2026-10-23",
+   "tokens": 10912114513,
+   "claude": 10545468523,
+   "codex": 366645990,
+   "cache_pct": 95.4,
+   "saida": 43806475,
+   "chamadas": 58990,
+   "usd_claude": 5730,
+   "usd_codex": 943,
+   "usd": 6673,
+   "commits": 1199,
+   "projetos_publicos": 83
+  },
+  {
+   "de": "2026-10-24",
+   "ate": "2026-10-30",
+   "tokens": 3806903732,
+   "claude": 3635406308,
+   "codex": 171497424,
+   "cache_pct": 94.3,
+   "saida": 16846410,
+   "chamadas": 22628,
+   "usd_claude": 2420,
+   "usd_codex": 154,
+   "usd": 2574,
+   "commits": 419,
+   "projetos_publicos": 15
+  },
+  {
+   "de": "2026-10-31",
+   "ate": "2026-11-06",
+   "tokens": 3062769366,
+   "claude": 2925024154,
+   "codex": 137745212,
+   "cache_pct": 94.9,
+   "saida": 13811501,
+   "chamadas": 20162,
+   "usd_claude": 1854,
+   "usd_codex": 29,
+   "usd": 1883,
+   "commits": 380,
+   "projetos_publicos": 19
+  },
+  {
+   "de": "2026-11-07",
+   "ate": "2026-11-13",
+   "tokens": 7885187280,
+   "claude": 7458338452,
+   "codex": 426848828,
+   "cache_pct": 95.5,
+   "saida": 32893727,
+   "chamadas": 50725,
+   "usd_claude": 4562,
+   "usd_codex": 181,
+   "usd": 4743,
+   "commits": 935,
+   "projetos_publicos": 49
+  },
+  {
+   "de": "2026-11-14",
+   "ate": "2026-11-20",
+   "tokens": 9368855503,
+   "claude": 6806755711,
+   "codex": 2562099792,
+   "cache_pct": 94.7,
+   "saida": 47885121,
+   "chamadas": 66338,
+   "usd_claude": 5181,
+   "usd_codex": 777,
+   "usd": 5958,
+   "commits": 1090,
+   "projetos_publicos": 49
+  },
+  {
+   "de": "2026-11-21",
+   "ate": "2026-11-27",
+   "tokens": 5875816714,
+   "claude": 3317644068,
+   "codex": 2558172646,
+   "cache_pct": 94.7,
+   "saida": 23146454,
+   "chamadas": 42185,
+   "usd_claude": 2408,
+   "usd_codex": 536,
+   "usd": 2944,
+   "commits": 844,
+   "projetos_publicos": 30
+  },
+  {
+   "de": "2026-11-28",
+   "ate": "2026-12-04",
+   "tokens": 5574021691,
+   "claude": 4024720203,
+   "codex": 1549301488,
+   "cache_pct": 93.9,
+   "saida": 25351612,
+   "chamadas": 40657,
+   "usd_claude": 2941,
+   "usd_codex": 386,
+   "usd": 3328,
+   "commits": 658,
+   "projetos_publicos": 26
+  },
+  {
+   "de": "2026-12-05",
+   "ate": "2026-12-11",
+   "tokens": 8760996436,
+   "claude": 6580768241,
+   "codex": 2180228195,
+   "cache_pct": 94.8,
+   "saida": 36829404,
+   "chamadas": 58812,
+   "usd_claude": 4176,
+   "usd_codex": 456,
+   "usd": 4633,
+   "commits": 951,
+   "projetos_publicos": 48
+  },
+  {
+   "de": "2026-12-12",
+   "ate": "2026-12-18",
+   "tokens": 8320608235,
+   "claude": 7177991601,
+   "codex": 1142616634,
+   "cache_pct": 94.4,
+   "saida": 38273271,
+   "chamadas": 55622,
+   "usd_claude": 5282,
+   "usd_codex": 1040,
+   "usd": 6322,
+   "commits": 1380,
+   "projetos_publicos": 54
+  },
+  {
+   "de": "2026-12-19",
+   "ate": "2026-12-25",
+   "tokens": 15399193016,
+   "claude": 14075176429,
+   "codex": 1324016587,
+   "cache_pct": 94.2,
+   "saida": 88163457,
+   "chamadas": 103512,
+   "usd_claude": 12525,
+   "usd_codex": 1145,
+   "usd": 13670,
+   "commits": 2620,
+   "projetos_publicos": 84
+  }
+ ],
+ "meses": [
+  {
+   "mes": "2026-01",
+   "commits": 443,
+   "projetos_publicos": 30,
+   "videos_publicos": 0
+  },
+  {
+   "mes": "2026-02",
+   "commits": 510,
+   "projetos_publicos": 22,
+   "videos_publicos": 0
+  },
+  {
+   "mes": "2026-03",
+   "commits": 476,
+   "projetos_publicos": 50,
+   "videos_publicos": 914
+  },
+  {
+   "mes": "2026-04",
+   "commits": 509,
+   "projetos_publicos": 36,
+   "videos_publicos": 3006
+  },
+  {
+   "mes": "2026-05",
+   "commits": 619,
+   "projetos_publicos": 59,
+   "videos_publicos": 2193
+  },
+  {
+   "mes": "2026-06",
+   "commits": 703,
+   "projetos_publicos": 94,
+   "videos_publicos": 2462
+  },
+  {
+   "mes": "2026-07",
+   "commits": 1478,
+   "projetos_publicos": 56,
+   "videos_publicos": 2095
+  },
+  {
+   "mes": "2026-08",
+   "commits": 1212,
+   "projetos_publicos": 50,
+   "videos_publicos": 1349
+  },
+  {
+   "mes": "2026-09",
+   "commits": 1861,
+   "projetos_publicos": 123,
+   "videos_publicos": 545
+  },
+  {
+   "mes": "2026-10",
+   "commits": 3516,
+   "projetos_publicos": 200,
+   "videos_publicos": 1296
+  },
+  {
+   "mes": "2026-11",
+   "commits": 3494,
+   "projetos_publicos": 157,
+   "videos_publicos": 1486
+  },
+  {
+   "mes": "2026-12",
+   "commits": 5414,
+   "projetos_publicos": 206,
+   "videos_publicos": 1381
+  }
+ ]
+}
