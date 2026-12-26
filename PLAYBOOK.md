@@ -56,7 +56,15 @@ Acrescente ~/.codex*/sessions/**/*.jsonl. O Codex grava o total acumulado da ses
 
 Pronto quando: totais de 1, 1 e 3 milhões somam 3 milhões, não 5.
 
-## Etapa 4: comparar sem enganar
+## Etapa 4: o valor na API e a resposta
+
+```
+Multiplique cada tipo de token pelo preço dele em precos.json e some em US$. Tire a data do fim do nome do modelo antes de procurar o preço. Se a resposta do Claude trouxe um conselheiro (iterations com type advisor_message: outro modelo que opina no meio), cobre a parte dele no preço do modelo dele. Modelo sem preço fica fora do valor e aparece na resposta com o nome. Ponha todas as frases em textos.json, em português, inglês e espanhol, com a opção --idioma, e escreva número e dólar no jeito de cada língua. Diga sempre que é valor equivalente em API, não a fatura.
+```
+
+Pronto quando: 1 milhão de tokens de saída de um modelo de US$ 20 dá US$ 20, nos três idiomas.
+
+## Etapa 5: comparar sem enganar
 
 ```
 Compare os últimos N dias fechados com os N anteriores. Se um dos programas não tiver registro desde o começo da janela anterior, não mostre a mudança: diga desde quando há registro e sugira a maior janela que dá para comparar.
@@ -64,7 +72,7 @@ Compare os últimos N dias fechados com os N anteriores. Se um dos programas nã
 
 Pronto quando: com registro só dos últimos 28 dias, a resposta sugere 14 e não traz porcentagem.
 
-## Etapa 5: contar o que saiu
+## Etapa 6: contar o que saiu
 
 ```
 Crie produzi.py. Dada uma pasta, ache os projetos com git e conte, nas mesmas duas janelas, commits meus sem merge, projetos mexidos e projetos novos. O mesmo commit em duas cópias conta uma vez. Projeto que clonei de outra pessoa não é novo meu. Só leia, não mude nada.
@@ -72,7 +80,7 @@ Crie produzi.py. Dada uma pasta, ache os projetos com git e conte, nas mesmas du
 
 Pronto quando: um projeto clonado aparece como mexido, mas não como novo.
 
-## Etapa 6: testar
+## Etapa 7: testar
 
 ```
 Escreva testes.py com registros inventados em pasta temporária: resposta repetida, conta dividida, dia de hoje fora, modelo sem preço, linha estragada, registro apagado e os três idiomas.

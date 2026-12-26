@@ -271,13 +271,30 @@
   },
   {
    "mes": "2026-12",
-   "commits": 5414,
-   "projetos_publicos": 206
+   "commits": 5350,
+   "projetos_publicos": 202,
+   "ate": "2026-12-25"
   }
  ],
  "videos_publicos_2026": {
   "de": "2026-03",
   "ate": "2026-12-25",
   "total": 16727
+ },
+ "pelo_kit": {
+  "o_que": "python3 medir.py --json no nosso computador, só conversas com registro",
+  "ultimos30": {
+   "tokens": 31700000000,
+   "usd": 22119
+  },
+  "anteriores30": {
+   "tokens": 25000000000,
+   "usd": 15085
+  },
+  "sessoes_sem_registro": {
+   "sessoes": 3179,
+   "tokens": 8600000000
+  },
+  "arredondado": true
  }
 }

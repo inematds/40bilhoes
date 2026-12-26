@@ -22,7 +22,7 @@ Quero medir quanto uso de IA neste computador, o que ficou pronto e quanto isso 
 2. Rode os testes e depois o medidor para os últimos 30 dias. Mostre os tokens, o valor equivalente na API e a mudança. Se o programa disser que não dá para comparar, use o período que ele sugerir.
 3. Pergunte em que pasta ficam os meus projetos e rode o contador de produção para o mesmo período.
 4. Junte tudo numa tabela: quanto usei, o que saiu, quanto custaria na API.
-5. Pergunte quanto pago de assinatura e o que ficou pronto que o programa não vê. Só então me diga se o plano parece folgado, justo ou grande demais.
+5. Pergunte quanto pago de assinatura, se costumo bater no limite do plano e o que ficou pronto que o programa não vê. Só então me diga se o plano parece folgado, justo ou grande demais.
 O valor na API é uma comparação, não a minha fatura: não chame de gasto nem de economia. Não mostre trechos das minhas conversas e não invente número.
 ```
 
@@ -75,7 +75,7 @@ Os textos das conversas estão nesses mesmos arquivos. O programa lê a linha, t
 ### Limites
 
 - **Registro apagado.** O Claude Code apaga as conversas com mais de 30 dias (`cleanupPeriodDays`, no `~/.claude/settings.json`). Se a janela anterior não estiver inteira, o `medir.py` não mostra a mudança e sugere uma janela menor. Para guardar 90 dias: `"cleanupPeriodDays": 90`. Vale dali para a frente.
-- **Sessão sem registro.** Rotina automática que não grava conversa não aparece. No nosso caso, o `medir.py` mostra 31,7 bilhões, e a telemetria, 40,7.
+- **Sessão sem registro.** Rotina automática que não grava conversa não aparece. No nosso caso, o `medir.py` mostra 31,7 bilhões, e a telemetria (o medidor que vem dentro do Claude Code), 40,7.
 - **Preço.** Codex no preço Standard de pedido curto: é um piso. No Claude, sem modo rápido, sem desconto de lote e sem o adicional de região. Modelo fora do `precos.json` fica fora do valor e aparece na resposta.
 - **Commits.** O `produzi.py` conta os do e-mail configurado no git; para outros, `--autor`. O caso do INEMA também exclui os commits que só passam o trabalho de uma sessão para outra.
 
